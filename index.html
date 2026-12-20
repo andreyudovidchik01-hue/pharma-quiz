@@ -3,491 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Фармакология — Полный интерактивный конспект</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=PT+Serif:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<title>Фармакология · Научный атлас</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#f5efe0;
-  --paper:#fbf7ec;
-  --ink:#2b1d14;
-  --wine:#6b1f2a;
-  --gold:#b8893b;
-  --sage:#5a7a5f;
-  --accent:#8c3a2e;
-  --shadow:0 6px 20px rgba(43,29,20,.12);
+  --paper:#eef1ec;
+  --paper2:#f6f4ec;
+  --ink:#16241f;
+  --green:#1f4e46;
+  --green2:#2c5f7c;
+  --gold:#b07d2b;
+  --rust:#a83232;
+  --line:rgba(31,78,70,.18);
+  --shadow:0 8px 28px rgba(22,36,31,.12);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
-  font-family:'PT Serif',serif;
-  background:var(--cream);
+  font-family:'Source Serif 4',Georgia,serif;
   color:var(--ink);
-  line-height:1.75;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(184,137,59,.08) 0%, transparent 40%),
-    radial-gradient(circle at 80% 70%, rgba(107,31,42,.06) 0%, transparent 40%);
+  line-height:1.8;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/26px 26px,
+    radial-gradient(circle at 15% 20%,rgba(176,125,43,.06),transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(44,95,124,.06),transparent 45%),
+    var(--paper);
   overflow-x:hidden;
 }
+section,.interactive,[id]{scroll-margin-top:96px;}
 
-/* ===== HEADER ===== */
+/* ===== HERO ===== */
 .hero{
-  background:linear-gradient(135deg,#3a1f18 0%,#6b1f2a 50%,#3a1f18 100%);
-  color:var(--cream);
-  padding:4rem 1.5rem 3rem;
+  position:relative;
+  background:linear-gradient(160deg,#16241f 0%,#1f4e46 55%,#2c5f7c 120%);
+  color:var(--paper2);
+  padding:4.5rem 1.5rem 3.5rem;
   text-align:center;
-  position:relative;
   overflow:hidden;
-  border-bottom:4px double var(--gold);
+  border-bottom:3px solid var(--gold);
 }
-.hero::before{
-  content:"";
-  position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 10v40M10 30h40' stroke='%23b8893b' stroke-width='.5' opacity='.2'/%3E%3C/svg%3E");
-  opacity:.4;
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px,
+             linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/26px 26px;
+  opacity:.25;pointer-events:none;
 }
+.hero-art{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none;}
 .hero h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(2rem,5vw,3.5rem);
-  font-weight:900;
-  letter-spacing:2px;
-  position:relative;
-  text-shadow:2px 2px 0 rgba(0,0,0,.3);
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,6vw,4rem);
+  font-weight:700;letter-spacing:1px;position:relative;
 }
-.hero .subtitle{
-  font-family:'Playfair Display',serif;
-  font-style:italic;
-  color:var(--gold);
-  font-size:clamp(1rem,2.5vw,1.4rem);
-  margin-top:.8rem;
-  position:relative;
+.hero .sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  color:var(--gold);font-size:clamp(1rem,2.5vw,1.4rem);
+  margin-top:.6rem;position:relative;
 }
-.hero .ornament{
-  font-size:2rem;
-  color:var(--gold);
-  margin-top:1rem;
-  position:relative;
-}
+.hero .rule{position:relative;margin:1.2rem auto 0;width:220px;height:2px;background:var(--gold);opacity:.7;}
+.hero .rule::before,.hero .rule::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border:2px solid var(--gold);transform:rotate(45deg);background:var(--green);}
+.hero .rule::before{left:-22px;}.hero .rule::after{right:-22px;}
 
 /* ===== NAV ===== */
-nav{
-  position:sticky;top:0;z-index:100;
-  background:var(--paper);
-  border-bottom:2px solid var(--gold);
-  box-shadow:var(--shadow);
-  padding:.8rem 1rem;
-}
-nav ul{
-  list-style:none;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:.5rem;
-  max-width:1300px;
-  margin:0 auto;
-}
-nav a{
-  text-decoration:none;
-  color:var(--ink);
-  font-weight:700;
-  padding:.5rem 1rem;
-  border-radius:6px;
-  transition:all .3s;
-  font-size:.95rem;
-  border:1px solid transparent;
-}
-nav a:hover{
-  background:var(--wine);
-  color:var(--cream);
-  border-color:var(--gold);
-  transform:translateY(-2px);
-}
+nav{position:sticky;top:0;z-index:200;background:#16241f;box-shadow:0 4px 14px rgba(0,0,0,.25);border-bottom:2px solid var(--gold);}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;padding:.7rem .8rem;max-width:1250px;margin:0 auto;}
+nav a{color:var(--paper2);text-decoration:none;font-weight:600;font-size:.9rem;padding:.45rem .9rem;border-radius:4px;transition:.25s;border:1px solid transparent;}
+nav a:hover{background:var(--gold);color:#16241f;border-color:var(--gold);}
 
-/* ===== CONTAINER ===== */
-.container{
-  max-width:1100px;
-  margin:0 auto;
-  padding:2rem 1.2rem;
-}
-
-/* ===== SECTIONS ===== */
-section{
-  background:var(--paper);
-  margin:2.5rem 0;
-  padding:2.5rem;
-  border-radius:12px;
-  box-shadow:var(--shadow);
-  border:1px solid rgba(184,137,59,.3);
-  position:relative;
-}
-section::before{
-  content:"";
-  position:absolute;
-  top:0;left:0;right:0;
-  height:4px;
-  background:linear-gradient(90deg,var(--wine),var(--gold),var(--wine));
-  border-radius:12px 12px 0 0;
-}
-.part-title{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(1.5rem,4vw,2.2rem);
-  color:var(--wine);
-  text-align:center;
-  margin-bottom:2rem;
-  padding-bottom:1rem;
-  border-bottom:2px double var(--gold);
-}
-h2{
-  font-family:'Playfair Display',serif;
-  color:var(--wine);
-  font-size:clamp(1.4rem,3vw,1.9rem);
-  margin:1.8rem 0 1rem;
-  padding-left:.8rem;
-  border-left:5px solid var(--gold);
-}
-h3{
-  font-family:'Playfair Display',serif;
-  color:var(--accent);
-  font-size:clamp(1.15rem,2.5vw,1.45rem);
-  margin:1.5rem 0 .8rem;
-}
-h4{
-  color:var(--sage);
-  font-size:1.15rem;
-  margin:1.2rem 0 .5rem;
-  font-style:italic;
-}
+/* ===== LAYOUT ===== */
+.container{max-width:1080px;margin:0 auto;padding:2.5rem 1.2rem;}
+section{background:var(--paper2);margin:2.5rem 0;padding:2.5rem;border-radius:4px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;}
+section::before{content:"";position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px solid var(--gold);opacity:.35;border-radius:2px;pointer-events:none;}
+.part-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,4vw,2.3rem);color:var(--green);text-align:center;margin-bottom:2rem;font-weight:700;letter-spacing:.5px;}
+.part-title span{display:block;font-size:.85rem;font-style:italic;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:.4rem;font-family:'Source Serif 4',serif;}
+h2{font-family:'Cormorant Garamond',serif;color:var(--green);font-size:clamp(1.4rem,3vw,1.95rem);margin:2rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:.6rem;}
+h2 svg{flex:none;}
+h3{font-family:'Cormorant Garamond',serif;color:var(--green2);font-size:clamp(1.2rem,2.5vw,1.5rem);margin:1.6rem 0 .7rem;font-weight:600;}
+h4{color:var(--gold);font-size:1.15rem;margin:1.2rem 0 .5rem;font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:600;}
 p{margin-bottom:1rem;text-align:justify;}
-ul,ol{margin-left:1.8rem;margin-bottom:1rem;}
-li{margin-bottom:.55rem;}
-strong{color:var(--wine);}
-em{color:var(--accent);}
+ul,ol{margin-left:1.6rem;margin-bottom:1rem;}
+li{margin-bottom:.5rem;}
+strong{color:var(--green);font-weight:600;}
+em{color:var(--green2);}
 
-/* ===== RECIPE BLOCKS ===== */
-.recipe{
-  background:#fffdf5;
-  border:2px dashed var(--gold);
-  border-radius:8px;
-  padding:1.2rem 1.5rem;
-  margin:1rem 0;
-  font-family:'Courier New',monospace;
-  font-size:1rem;
-  color:var(--ink);
-  box-shadow:inset 0 0 20px rgba(184,137,59,.08);
-  position:relative;
-}
-.recipe::before{
-  content:"℞";
-  position:absolute;
-  top:-12px;left:15px;
-  background:var(--gold);
-  color:var(--cream);
-  width:28px;height:28px;
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:bold;
-  font-size:1.1rem;
-}
-.recipe strong{color:var(--wine);}
+/* ===== RECIPE BLANK ===== */
+.recipe{background:#fffdf6;border:1px solid var(--line);border-left:5px solid var(--rust);border-radius:4px;padding:1.1rem 1.4rem;margin:1rem 0;font-family:'JetBrains Mono',monospace;font-size:.92rem;line-height:1.9;position:relative;box-shadow:inset 0 0 30px rgba(176,125,43,.05);}
+.recipe::before{content:"℞";position:absolute;top:8px;right:14px;font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--rust);opacity:.25;}
+.recipe strong{color:var(--rust);}
 
-/* ===== INFO BOXES ===== */
-.note{
-  background:rgba(184,137,59,.12);
-  border-left:5px solid var(--gold);
-  padding:1rem 1.2rem;
-  margin:1.2rem 0;
-  border-radius:6px;
-}
-.warning{
-  background:rgba(107,31,42,.1);
-  border-left:5px solid var(--wine);
-  padding:1rem 1.2rem;
-  margin:1.2rem 0;
-  border-radius:6px;
-}
-.success{
-  background:rgba(90,122,95,.12);
-  border-left:5px solid var(--sage);
-  padding:1rem 1.2rem;
-  margin:1.2rem 0;
-  border-radius:6px;
-}
+/* ===== BOXES ===== */
+.note,.warning,.success{padding:1rem 1.3rem;margin:1.2rem 0;border-radius:4px;border-left:5px solid;}
+.note{background:rgba(176,125,43,.1);border-color:var(--gold);}
+.warning{background:rgba(168,50,50,.09);border-color:var(--rust);}
+.success{background:rgba(31,78,70,.1);border-color:var(--green);}
+.note strong,.warning strong,.success strong{color:var(--ink);}
 
-/* ===== INTERACTIVE BOX ===== */
-.interactive{
-  background:linear-gradient(135deg,#3a1f18 0%,#6b1f2a 100%);
-  color:var(--cream);
-  padding:2.5rem;
-  border-radius:12px;
-  margin:2.5rem 0;
-  box-shadow:0 10px 30px rgba(58,31,24,.3);
-  border:3px double var(--gold);
-}
-.interactive h2,.interactive h3{color:var(--gold);border:none;padding:0;}
-.interactive h3{border-bottom:2px double var(--gold);padding-bottom:.5rem;text-align:center;}
-.interactive p{text-align:left;}
+/* ===== INTERACTIVE LAB BLANK ===== */
+.interactive{background:#fffdf6;border:2px solid var(--green);border-radius:6px;padding:2.5rem;margin:2.5rem 0;box-shadow:var(--shadow);position:relative;}
+.interactive::before{content:"";position:absolute;inset:6px;border:1px dashed var(--gold);border-radius:4px;pointer-events:none;}
+.interactive h3{color:var(--green);text-align:center;border-bottom:2px solid var(--gold);padding-bottom:.6rem;margin-bottom:1.5rem;position:relative;}
+.lab-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:.2rem .6rem;border-radius:3px;margin-bottom:.6rem;}
 
 /* ===== FORM ===== */
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:1rem;
-  margin:1.5rem 0;
-}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0;}
 .form-group{display:flex;flex-direction:column;}
-label{
-  font-weight:700;
-  margin-bottom:.4rem;
-  color:var(--gold);
-  font-size:.9rem;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-input,select,textarea{
-  padding:.7rem;
-  border:2px solid rgba(184,137,59,.4);
-  border-radius:6px;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:'PT Serif',serif;
-  font-size:1rem;
-  transition:border-color .3s;
-}
-input:focus,select:focus,textarea:focus{
-  outline:none;
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(184,137,59,.2);
-}
-button{
-  background:var(--gold);
-  color:var(--ink);
-  padding:.8rem 1.8rem;
-  border:none;
-  border-radius:30px;
-  font-weight:700;
-  font-size:1rem;
-  cursor:pointer;
-  transition:all .3s;
-  margin:.4rem;
-  font-family:'PT Serif',serif;
-  box-shadow:0 4px 12px rgba(0,0,0,.2);
-}
-button:hover{
-  background:var(--cream);
-  transform:translateY(-3px);
-  box-shadow:0 6px 16px rgba(0,0,0,.3);
-}
-button.secondary{background:transparent;color:var(--cream);border:2px solid var(--gold);}
-button.secondary:hover{background:var(--gold);color:var(--ink);}
-
-/* ===== RECIPE OUTPUT ===== */
-#recipe-output{
-  background:var(--paper);
-  color:var(--ink);
-  padding:1.5rem;
-  border-radius:8px;
-  margin-top:1.5rem;
-  font-family:'Courier New',monospace;
-  white-space:pre-wrap;
-  border:3px double var(--wine);
-  display:none;
-  animation:fadeSlide .5s;
-  line-height:1.9;
-}
+label{font-weight:600;margin-bottom:.35rem;color:var(--green);font-size:.82rem;text-transform:uppercase;letter-spacing:1px;}
+input,select,textarea{padding:.65rem;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font-family:'Source Serif 4',serif;font-size:1rem;transition:.25s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(31,78,70,.15);}
+button{background:var(--green);color:var(--paper2);padding:.8rem 1.7rem;border:none;border-radius:4px;font-weight:600;font-size:.95rem;cursor:pointer;transition:.25s;font-family:'Source Serif 4',serif;margin:.4rem;box-shadow:0 3px 10px rgba(0,0,0,.15);}
+button:hover{background:var(--gold);color:#16241f;transform:translateY(-2px);}
+button.secondary{background:transparent;color:var(--green);border:2px solid var(--green);}
+button.secondary:hover{background:var(--green);color:var(--paper2);}
+#recipe-output{background:#fffdf6;color:var(--ink);padding:1.5rem;border-radius:4px;margin-top:1.5rem;font-family:'JetBrains Mono',monospace;white-space:pre-wrap;border:1px solid var(--line);border-left:5px solid var(--rust);display:none;line-height:1.9;animation:fade .5s;}
 #recipe-output.show{display:block;}
-@keyframes fadeSlide{
-  from{opacity:0;transform:translateY(-10px);}
-  to{opacity:1;transform:translateY(0);}
-}
+@keyframes fade{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
 
-/* ===== DIAGRAM (PHARMACOKINETICS) ===== */
-.diagram{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:1rem;
-  margin:2rem 0;
-}
-.diagram-card{
-  background:var(--paper);
-  color:var(--ink);
-  padding:1.2rem;
-  border-radius:10px;
-  border:2px solid var(--gold);
-  cursor:pointer;
-  transition:all .3s;
-  text-align:center;
-}
-.diagram-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 8px 20px rgba(107,31,42,.25);
-  background:var(--wine);
-  color:var(--cream);
-}
-.diagram-card:hover h4{color:var(--gold);}
-.diagram-card .icon{font-size:2.5rem;margin-bottom:.5rem;}
-.diagram-card h4{color:var(--wine);margin:0 0 .3rem;}
-.diagram-card p{font-size:.9rem;margin:0;text-align:center;}
-
-#path-detail{
-  background:var(--paper);
-  color:var(--ink);
-  padding:1.5rem;
-  border-radius:10px;
-  margin-top:1.5rem;
-  border-left:6px solid var(--gold);
-  display:none;
-  animation:fadeSlide .4s;
-}
+/* ===== DIAGRAM ===== */
+.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.8rem 0;position:relative;}
+.diagram-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1.2rem .8rem;cursor:pointer;transition:.3s;text-align:center;position:relative;}
+.diagram-card:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 10px 22px rgba(31,78,70,.2);}
+.diagram-card .ic{color:var(--green2);margin-bottom:.5rem;}
+.diagram-card:hover .ic{color:var(--gold);}
+.diagram-card h4{color:var(--green);margin:0 0 .2rem;font-style:normal;font-size:1.05rem;}
+.diagram-card p{font-size:.82rem;margin:0;text-align:center;color:var(--green2);}
+#path-detail{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);padding:1.3rem;border-radius:4px;margin-top:1.2rem;display:none;animation:fade .4s;}
 #path-detail.show{display:block;}
-#path-detail h4{color:var(--wine);margin-top:0;}
+#path-detail h4{color:var(--green);margin-top:0;}
 
 /* ===== TABS ===== */
-.tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:.4rem;
-  margin-bottom:1.5rem;
-  border-bottom:2px solid var(--gold);
-  padding-bottom:.5rem;
-}
-.tab{
-  background:transparent;
-  color:var(--wine);
-  border:2px solid var(--gold);
-  border-radius:25px;
-  padding:.5rem 1.2rem;
-  cursor:pointer;
-  font-size:.9rem;
-  transition:all .3s;
-  box-shadow:none;
-}
-.tab:hover{background:rgba(184,137,59,.2);transform:none;}
-.tab.active{background:var(--wine);color:var(--cream);border-color:var(--wine);}
-.tab-content{display:none;animation:fadeSlide .4s;}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem;border-bottom:2px solid var(--gold);padding-bottom:.6rem;}
+.tab{background:transparent;color:var(--green);border:1px solid var(--line);border-radius:20px;padding:.45rem 1.1rem;cursor:pointer;font-size:.9rem;transition:.25s;box-shadow:none;}
+.tab:hover{background:rgba(176,125,43,.12);transform:none;}
+.tab.active{background:var(--green);color:var(--paper2);border-color:var(--green);}
+.tab-content{display:none;animation:fade .4s;}
 .tab-content.active{display:block;}
 
 /* ===== ACCORDION ===== */
-.acc-item{
-  background:var(--paper);
-  border:1px solid rgba(184,137,59,.4);
-  border-radius:8px;
-  margin-bottom:.6rem;
-  overflow:hidden;
-}
-.acc-head{
-  padding:1rem 1.3rem;
-  cursor:pointer;
-  font-weight:700;
-  color:var(--wine);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  transition:background .3s;
-}
-.acc-head:hover{background:rgba(184,137,59,.1);}
-.acc-head::after{
-  content:"+";
-  font-size:1.5rem;
-  color:var(--gold);
-  transition:transform .3s;
-}
+.acc-item{background:#fff;border:1px solid var(--line);border-radius:5px;margin-bottom:.6rem;overflow:hidden;}
+.acc-head{padding:.9rem 1.2rem;cursor:pointer;font-weight:600;color:var(--green);display:flex;justify-content:space-between;align-items:center;transition:.25s;}
+.acc-head:hover{background:rgba(31,78,70,.06);}
+.acc-head::after{content:"+";font-size:1.5rem;color:var(--gold);transition:.3s;line-height:1;}
 .acc-item.open .acc-head::after{transform:rotate(45deg);}
-.acc-body{
-  max-height:0;
-  overflow:hidden;
-  transition:max-height .4s ease;
-  padding:0 1.3rem;
-}
-.acc-item.open .acc-body{
-  max-height:3000px;
-  padding:0 1.3rem 1.3rem;
-}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s;padding:0 1.2rem;}
+.acc-item.open .acc-body{max-height:2500px;padding:0 1.2rem 1.2rem;}
 
-/* ===== CALCULATOR ===== */
-.calc-result{
-  background:var(--paper);
-  color:var(--ink);
-  padding:1.2rem;
-  border-radius:8px;
-  margin-top:1rem;
-  border:2px solid var(--sage);
-  display:none;
-  font-size:1.1rem;
-  text-align:center;
-}
-.calc-result.show{display:block;animation:fadeSlide .4s;}
-.calc-result strong{color:var(--wine);font-size:1.3rem;}
+/* ===== CALC ===== */
+.calc-result{background:#fff;color:var(--ink);padding:1.2rem;border-radius:4px;margin-top:1rem;border:1px solid var(--line);border-left:5px solid var(--green);display:none;font-size:1.1rem;text-align:center;}
+.calc-result.show{display:block;animation:fade .4s;}
+.calc-result strong{color:var(--green);}
 
 /* ===== QUIZ ===== */
-.quiz-q{
-  background:var(--paper);
-  color:var(--ink);
-  padding:1.2rem;
-  border-radius:8px;
-  margin-bottom:1rem;
-  border-left:5px solid var(--gold);
-}
-.quiz-q p{font-weight:700;margin-bottom:.8rem;}
-.quiz-opt{
-  display:block;
-  width:100%;
-  text-align:left;
-  background:transparent;
-  color:var(--ink);
-  border:2px solid rgba(184,137,59,.4);
-  padding:.6rem 1rem;
-  margin:.4rem 0;
-  border-radius:6px;
-  cursor:pointer;
-  transition:all .3s;
-  box-shadow:none;
-}
-.quiz-opt:hover{background:rgba(184,137,59,.15);transform:none;}
-.quiz-opt.correct{background:rgba(90,122,95,.3);border-color:var(--sage);}
-.quiz-opt.wrong{background:rgba(107,31,42,.2);border-color:var(--wine);}
+.quiz-q{background:#fff;color:var(--ink);padding:1.1rem;border-radius:5px;margin-bottom:1rem;border:1px solid var(--line);border-left:5px solid var(--gold);}
+.quiz-q p{font-weight:600;margin-bottom:.7rem;color:var(--green);}
+.quiz-opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);padding:.55rem .9rem;margin:.4rem 0;border-radius:4px;cursor:pointer;transition:.25s;box-shadow:none;font-family:'Source Serif 4',serif;}
+.quiz-opt:hover{background:rgba(176,125,43,.12);transform:none;}
+.quiz-opt.correct{background:rgba(31,78,70,.18);border-color:var(--green);}
+.quiz-opt.wrong{background:rgba(168,50,50,.12);border-color:var(--rust);}
 
 /* ===== FOOTER ===== */
-footer{
-  background:#2b1d14;
-  color:var(--cream);
-  text-align:center;
-  padding:2.5rem 1rem;
-  margin-top:3rem;
-  border-top:4px double var(--gold);
-}
-footer .ornament{color:var(--gold);font-size:1.5rem;}
+footer{background:#16241f;color:var(--paper2);text-align:center;padding:2.5rem 1rem;margin-top:3rem;border-top:3px solid var(--gold);}
+footer .orn{color:var(--gold);font-size:1.4rem;}
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:768px){
-  section{padding:1.5rem;}
-  .interactive{padding:1.5rem;}
-  nav ul{gap:.3rem;}
-  nav a{padding:.4rem .7rem;font-size:.85rem;}
-  .container{padding:1rem .8rem;}
-  .recipe{padding:1rem;font-size:.9rem;}
+  section,.interactive{padding:1.4rem;}
+  .diagram{grid-template-columns:repeat(2,1fr);}
+  nav a{font-size:.8rem;padding:.4rem .6rem;}
+  .container{padding:1.2rem .7rem;}
 }
-@media(max-width:480px){
-  .hero{padding:2.5rem 1rem;}
-  .diagram{grid-template-columns:1fr;}
-}
+@media(max-width:430px){.diagram{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-
 <header class="hero">
-  <h1>⚕ Фармакология</h1>
-  <p class="subtitle">Полный интерактивный конспект · Занятия № 1–7</p>
-  <div class="ornament">❦ ❦ ❦</div>
+  <svg class="hero-art" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#b07d2b" stroke-width="1.4">
+    <!-- flask -->
+    <path d="M120 60v70l-40 90a12 12 0 0 0 11 18h78a12 12 0 0 0 11-18l-40-90V60z" opacity=".7"/>
+    <path d="M100 60h40M95 150h50" opacity=".7"/>
+    <circle cx="135" cy="200" r="5" opacity=".6"/><circle cx="150" cy="185" r="3" opacity=".6"/>
+    <!-- molecule -->
+    <g opacity=".7"><circle cx="640" cy="90" r="14"/><circle cx="700" cy="120" r="10"/><circle cx="620" cy="160" r="10"/><circle cx="690" cy="60" r="8"/>
+    <path d="M640 90l60 30M640 90l-20 70M640 90l50-30"/></g>
+    <!-- heart -->
+    <path d="M400 130c-10-25-50-20-50 8 0 22 30 38 50 52 20-14 50-30 50-52 0-28-40-33-50-8z" opacity=".6"/>
+    <!-- leaf -->
+    <path d="M250 220c30-40 80-40 110-10-30 40-80 40-110 10zM250 220l110-10" opacity=".55"/>
+    <!-- dna -->
+    <path d="M520 200c30 0 30 30 0 30s-30 30 0 30 30 30 0 30M560 200c-30 0-30 30 0 30s30 30 0 30-30 30 0 30" opacity=".5"/>
+  </svg>
+  <h1>Фармакология</h1>
+  <p class="sub">Научный атлас · Введение, рецептура, общая фармакология, периферическая нервная система</p>
+  <div class="rule"></div>
 </header>
 
 <nav>
   <ul>
-    <li><a href="#part1">I. Введение</a></li>
+    <li><a href="#part1">I · Введение и рецептура</a></li>
     <li><a href="#recipe-sim">📝 Рецепт</a></li>
-    <li><a href="#part2">II. Общая фармакология</a></li>
+    <li><a href="#part2">II · Общая фармакология</a></li>
     <li><a href="#pharma-diagram">🔄 Пути введения</a></li>
-    <li><a href="#part3">III. Афферентные нервы</a></li>
-    <li><a href="#part4">IV. Холинорецепторы</a></li>
-    <li><a href="#part5">V. Адренорецепторы</a></li>
+    <li><a href="#part3">III · Афферентные нервы</a></li>
+    <li><a href="#part4">IV · Холинорецепторы</a></li>
+    <li><a href="#part5">V · Адренорецепторы</a></li>
     <li><a href="#calc">🧮 Калькулятор</a></li>
     <li><a href="#quiz">🎯 Тест</a></li>
   </ul>
@@ -495,13 +212,10 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
 
 <div class="container">
 
-<!-- ============================================================ -->
-<!-- ЧАСТЬ I. ВВЕДЕНИЕ В ФАРМАКОЛОГИЮ, ОБЩАЯ РЕЦЕПТУРА -->
-<!-- ============================================================ -->
 <section id="part1">
-  <div class="part-title">ЧАСТЬ I · ВВЕДЕНИЕ В ФАРМАКОЛОГИЮ, ОБЩАЯ РЕЦЕПТУРА И ЛЕКАРСТВЕННЫЕ ФОРМЫ (ЗАНЯТИЯ № 1–3)</div>
+  <div class="part-title"><span>Часть I</span>ВВЕДЕНИЕ В ФАРМАКОЛОГИЮ, ОБЩАЯ РЕЦЕПТУРА И ЛЕКАРСТВЕННЫЕ ФОРМЫ</div>
 
-  <h2>РАЗДЕЛ 1. БАЗОВЫЕ ПОНЯТИЯ ФАРМАКОЛОГИИ И СТРУКТУРА РЕЦЕПТА</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/></svg>РАЗДЕЛ 1. БАЗОВЫЕ ПОНЯТИЯ ФАРМАКОЛОГИИ И СТРУКТУРА РЕЦЕПТА</h2>
 
   <h3>1.1. Основные термины</h3>
   <ul>
@@ -556,7 +270,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     <li><strong>Льготный рецептурный бланк</strong> — для выписывания препаратов бесплатно или на льготных условиях (оплата из средств бюджета).</li>
   </ul>
 
-  <h2>РАЗДЕЛ 2. ТВЕРДЫЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 1)</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><rect x="4" y="8" width="16" height="8" rx="4"/><path d="M12 8v8"/></svg>РАЗДЕЛ 2. ТВЕРДЫЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ</h2>
   <p>К твердым ЛФ относятся порошки, таблетки, драже, капсулы, гранулы, сборы.</p>
 
   <h3>2.1. Порошки (Pulveres, род. п. ед. ч. — Pulveris)</h3>
@@ -607,7 +321,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
 </section>
 
 <section>
-  <h2>РАЗДЕЛ 3. ЖИДКИЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ И ЛФ ДЛЯ ИНЪЕКЦИЙ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 2)</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M8 3h8M9 3c0 4-3 6-3 10a6 6 0 0 0 12 0c0-4-3-6-3-10M6 14h12"/></svg>РАЗДЕЛ 3. ЖИДКИЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ И ЛФ ДЛЯ ИНЪЕКЦИЙ</h2>
 
   <h3>3.1. Растворы (Solutiones, род. п. ед. ч. — Solutionis)</h3>
   <p>Однородная прозрачная жидкая ЛФ, получаемая путем растворения твердого, жидкого или газообразного вещества в растворителе (вода очищенная — <em>Aqua purificata</em>, спирт этиловый — <em>Spiritus aethylicus</em>, жирные масла — <em>Oleum Persicorum</em>, <em>Vaselinum</em>).</p>
@@ -631,7 +345,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
 
   <h3>3.2. Суспензии, эмульсии, аэрозоли, микстуры</h3>
   <ul>
-    <li><strong>Суспензии (Suspensiones):</strong> жидкая ЛФ, в которой твердое нерастворимое мелкоизмельченное вещество находится во взвешенном состоянии в жидкости (взвеси). <span class="warning" style="display:inline;padding:.2rem .5rem;">Перед употреблением всегда взбалтывать!</span></li>
+    <li><strong>Суспензии (Suspensiones):</strong> жидкая ЛФ, в которой твердое нерастворимое мелкоизмельченное вещество находится во взвешенном состоянии в жидкости (взвеси). <strong>Перед употреблением всегда взбалтывать!</strong></li>
     <li><strong>Эмульсии (Emulsa):</strong> жидкая ЛФ, состоящая из двух несмешивающихся жидкостей (обычно мелкие капли масла в воде).</li>
     <li><strong>Аэрозоли (Aerosola):</strong> ЛФ, представляющая собой растворы, эмульсии или суспензии, находящиеся под давлением газа-пропеллента в герметичном баллоне с клапанно-распылительной головкой.</li>
     <li><strong>Микстуры (Mixturae):</strong> жидкая ЛФ, получаемая при растворении или смешивании в различных жидких основах двух и более твердых веществ или при смешивании нескольких жидкостей. Выписываются только развернутым способом, дозируются ложками (столовая — 15 мл, десертная — 10 мл, чайная — 5 мл).</li>
@@ -684,7 +398,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     </li>
   </ul>
 
-  <h2>РАЗДЕЛ 4. МЯГКИЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 3)</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M5 16c0-3 2-5 4-5s3 1 5 1 4-2 5-2M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>РАЗДЕЛ 4. МЯГКИЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ</h2>
   <p>Мягкие ЛФ имеют вязкопластичную консистенцию и предназначены для нанесения на кожу, раны, слизистые оболочки или введения в полости тела.</p>
 
   <h3>4.1. Мази (Unguenta, род. п. ед. ч. — Unguenti)</h3>
@@ -759,7 +473,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     </li>
   </ul>
 
-  <h2>РАЗДЕЛ 5. СВОДНАЯ ХАРАКТЕРИСТИКА ЛЕКАРСТВЕННЫХ ФОРМ</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>РАЗДЕЛ 5. СВОДНАЯ ХАРАКТЕРИСТИКА ЛЕКАРСТВЕННЫХ ФОРМ</h2>
 
   <h3>1. ТВЁРДЫЕ ЛФ</h3>
   <ul>
@@ -793,7 +507,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     <li><strong>Особенности применения:</strong> вводятся парентерально (в/к, п/к, в/м, в/в, в/а, субарахноидально и др.). Порошки во флаконах предварительно разводят стерильным растворителем (вода для инъекций, 0,9% NaCl, новокаин).</li>
   </ul>
 
-  <h2>РАЗДЕЛ 6. СПРАВОЧНИК РАСЧЕТНЫХ ВЕЛИЧИН ДЛЯ РЕЦЕПТОВ</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>РАЗДЕЛ 6. СПРАВОЧНИК РАСЧЕТНЫХ ВЕЛИЧИН ДЛЯ РЕЦЕПТОВ</h2>
   <p><strong>Перевод единиц массы:</strong></p>
   <ul>
     <li>5 граммов (г) = 5,0</li>
@@ -811,12 +525,10 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
   </ol>
 </section>
 
-<!-- ============================================================ -->
-<!-- ИНТЕРАКТИВ: ЗАПОЛНЕНИЕ РЕЦЕПТА -->
-<!-- ============================================================ -->
 <section id="recipe-sim" class="interactive">
-  <h3>📝 Интерактивный бланк рецепта</h3>
-  <p style="text-align:center;margin-bottom:1.5rem;">Заполни поля — и получи готовый рецепт, оформленный по всем правилам рецептуры</p>
+  <span class="lab-tag" style="display:block;text-align:center;">Практикум · Рецептура</span>
+  <h3>Интерактивный бланк рецепта</h3>
+  <p style="text-align:center;margin-bottom:1.5rem;">Заполни поля — получи готовый рецепт, оформленный по правилам рецептуры</p>
   <div class="form-grid">
     <div class="form-group"><label>ЛПУ (Inscriptio)</label><input type="text" id="r-lpu" placeholder="ГКБ №1, г. Москва"></div>
     <div class="form-group"><label>Дата (Datum)</label><input type="date" id="r-date"></div>
@@ -835,22 +547,19 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
         <option value="unguentum">Мазь</option>
       </select>
     </div>
-    <div class="form-group"><label>Signatura (способ применения)</label><textarea id="r-sign" rows="2" placeholder="По 1 таблетке 3 раза в день после еды"></textarea></div>
+    <div class="form-group"><label>Signatura (применение)</label><textarea id="r-sign" rows="2" placeholder="По 1 таблетке 3 раза в день после еды"></textarea></div>
   </div>
   <div style="text-align:center;">
-    <button onclick="genRecipe()">✒️ Сгенерировать рецепт</button>
-    <button class="secondary" onclick="clearRecipe()">🗑 Очистить</button>
+    <button onclick="genRecipe()">Сгенерировать рецепт</button>
+    <button class="secondary" onclick="clearRecipe()">Очистить</button>
   </div>
   <div id="recipe-output"></div>
 </section>
 
-<!-- ============================================================ -->
-<!-- ЧАСТЬ II. ОБЩАЯ ФАРМАКОЛОГИЯ (ЗАНЯТИЕ № 4) -->
-<!-- ============================================================ -->
-<section>
-  <div class="part-title">ЧАСТЬ II · ОБЩАЯ ФАРМАКОЛОГИЯ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 4)</div>
+<section id="part2">
+  <div class="part-title"><span>Часть II</span>ОБЩАЯ ФАРМАКОЛОГИЯ</div>
 
-  <h2>РАЗДЕЛ 1. ФАРМАКОКИНЕТИКА (ПУТИ ВВЕДЕНИЯ И СУДЬБА ЛЕКАРСТВА В ОРГАНИЗМЕ)</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v4h-4"/></svg>РАЗДЕЛ 1. ФАРМАКОКИНЕТИКА (ПУТИ ВВЕДЕНИЯ И СУДЬБА ЛЕКАРСТВА В ОРГАНИЗМЕ)</h2>
   <p><strong>Фармакокинетика</strong> — раздел фармакологии, изучающий поступление, всасывание, распределение, биотрансформацию (метаболизм) и выведение лекарственных веществ (ЛВ) из организма (принцип «что организм делает с лекарством»).</p>
 
   <h3>1.1. Пути введения лекарственных веществ</h3>
@@ -897,24 +606,24 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     <li><strong>Наружный и местный пути:</strong> нанесение на кожу и слизистые (глазные, ушные, назальные жидкие капли, мягкие мази, пасты, линименты, твердые присыпки).</li>
   </ol>
 
-  <!-- ИНТЕРАКТИВНАЯ СХЕМА ПУТЕЙ ВВЕДЕНИЯ -->
-  <div id="pharma-diagram" class="interactive" style="margin-top:2rem;">
-    <h3>🔄 Интерактивная схема: путь лекарства в организм</h3>
-    <p style="text-align:center;">Нажми на карточку — узнаешь подробности о пути введения</p>
+  <div id="pharma-diagram" class="interactive">
+    <span class="lab-tag" style="display:block;text-align:center;">Схема · Судьба лекарства</span>
+    <h3>Путь лекарства в организм</h3>
+    <p style="text-align:center;">Нажми на рисунок — откроется описание пути введения</p>
     <div class="diagram">
-      <div class="diagram-card" data-path="peroral"><div class="icon">👄</div><h4>Перорально</h4><p>Через рот</p></div>
-      <div class="diagram-card" data-path="sublingual"><div class="icon">👅</div><h4>Сублингвально</h4><p>Под язык</p></div>
-      <div class="diagram-card" data-path="rectal"><div class="icon">💊</div><h4>Ректально</h4><p>Через прямую кишку</p></div>
-      <div class="diagram-card" data-path="subcut"><div class="icon">📍</div><h4>Подкожно</h4><p>п/к</p></div>
-      <div class="diagram-card" data-path="intramus"><div class="icon">💪</div><h4>Внутримышечно</h4><p>в/м</p></div>
-      <div class="diagram-card" data-path="intraven"><div class="icon">🩸</div><h4>Внутривенно</h4><p>в/в</p></div>
-      <div class="diagram-card" data-path="inhal"><div class="icon">🌬️</div><h4>Ингаляционно</h4><p>Вдыхание</p></div>
-      <div class="diagram-card" data-path="local"><div class="icon">🧴</div><h4>Местно/наружно</h4><p>На кожу и слизистые</p></div>
+      <div class="diagram-card" data-path="peroral"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="9" width="12" height="6" rx="3"/><path d="M12 9v6"/></svg></div><h4>Перорально</h4><p>Через рот</p></div>
+      <div class="diagram-card" data-path="sublingual"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4c4 0 7 3 7 7 0 5-4 9-7 9s-7-4-7-9c0-4 3-7 7-7z"/><circle cx="12" cy="14" r="2"/></svg></div><h4>Сублингвально</h4><p>Под язык</p></div>
+      <div class="diagram-card" data-path="rectal"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 4h4l1 12a3 3 0 0 1-6 0z"/></svg></div><h4>Ректально</h4><p>Свечи, клизмы</p></div>
+      <div class="diagram-card" data-path="subcut"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 14h16M4 18h16M14 4l6 6-9 1H5v-6z"/></svg></div><h4>Подкожно</h4><p>п/к</p></div>
+      <div class="diagram-card" data-path="intramus"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8c4 0 4 4 8 4s4-4 8-4M3 16c4 0 4 4 8 4s4-4 8-4"/><path d="M12 4v4"/></svg></div><h4>Внутримышечно</h4><p>в/м</p></div>
+      <div class="diagram-card" data-path="intraven"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 4v16M5 8h14M19 8v8a3 3 0 0 1-3 3h-2"/></svg></div><h4>Внутривенно</h4><p>в/в</p></div>
+      <div class="diagram-card" data-path="inhal"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v7M9 10c-3 0-4 3-4 6s2 5 4 5 2-2 2-4M15 10c3 0 4 3 4 6s-2 5-4 5-2-2-2-4"/></svg></div><h4>Ингаляционно</h4><p>Вдыхание</p></div>
+      <div class="diagram-card" data-path="local"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 16c3-3 5 3 8 0s5 3 8 0M4 20c3-3 5 3 8 0s5 3 8 0"/><rect x="8" y="3" width="8" height="8" rx="2"/></svg></div><h4>Местно</h4><p>Кожа, слизистые</p></div>
     </div>
     <div id="path-detail"></div>
   </div>
 
-  <h2>РАЗДЕЛ 2. ФАРМАКОДИНАМИКА (МЕХАНИЗМЫ И ВИДЫ ДЕЙСТВИЯ ЛС)</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>РАЗДЕЛ 2. ФАРМАКОДИНАМИКА (МЕХАНИЗМЫ И ВИДЫ ДЕЙСТВИЯ ЛС)</h2>
   <p><strong>Фармакодинамика</strong> изучает локализацию, механизм действия и фармакологические эффекты лекарств (принцип «что лекарство делает с организмом»).</p>
 
   <h3>2.1. Виды действия лекарственных веществ</h3>
@@ -970,14 +679,11 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
   </ul>
 </section>
 
-<!-- ============================================================ -->
-<!-- ЧАСТЬ III. АФФЕРЕНТНЫЕ (ЧУВСТВИТЕЛЬНЫЕ) НЕРВЫ (ЗАНЯТИЕ № 5) -->
-<!-- ============================================================ -->
-<section>
-  <div class="part-title">ЧАСТЬ III · СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ АФФЕРЕНТНЫХ (ЧУВСТВИТЕЛЬНЫХ) НЕРВОВ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 5)</div>
+<section id="part3">
+  <div class="part-title"><span>Часть III</span>СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ АФФЕРЕНТНЫХ (ЧУВСТВИТЕЛЬНЫХ) НЕРВОВ</div>
   <p>Препараты этой группы делятся на два типа: угнетающие чувствительные окончания (местные анестетики, вяжущие, обволакивающие, адсорбирующие) и стимулирующие их (раздражающие).</p>
 
-  <h2>РАЗДЕЛ 1. МЕСТНОАНЕСТЕЗИРУЮЩИЕ СРЕДСТВА (МЕСТНЫЕ АНЕСТЕТИКИ)</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>РАЗДЕЛ 1. МЕСТНОАНЕСТЕЗИРУЮЩИЕ СРЕДСТВА (МЕСТНЫЕ АНЕСТЕТИКИ)</h2>
   <p>Обратимо блокируют потенциалзависимые натриевые каналы мембран чувствительных нейронов, препятствуя возникновению и проведению болевых импульсов.</p>
 
   <h3>1.1. Виды местной анестезии</h3>
@@ -997,7 +703,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
   </ul>
 
   <div class="note">
-    <strong>❓ Зачем к растворам анестетиков добавляют сосудосуживающие средства (адреналин, эфедрин)?</strong>
+    <strong>Зачем к растворам анестетиков добавляют сосудосуживающие средства (адреналин, эфедрин)?</strong>
     <ol>
       <li>Сужение сосудов замедляет всасывание анестетика в системный кровоток, что уменьшает его общую токсичность.</li>
       <li>Анестетик дольше задерживается в тканях, что удлиняет и усиливает местную анестезию.</li>
@@ -1005,7 +711,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     </ol>
   </div>
 
-  <h2>РАЗДЕЛ 2. ВЯЖУЩИЕ, ОБВОЛАКИВАЮЩИЕ, АДСОРБИРУЮЩИЕ И РАЗДРАЖАЮЩИЕ СРЕДСТВА</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg>РАЗДЕЛ 2. ВЯЖУЩИЕ, ОБВОЛАКИВАЮЩИЕ, АДСОРБИРУЮЩИЕ И РАЗДРАЖАЮЩИЕ СРЕДСТВА</h2>
   <ol>
     <li><strong>Вяжущие средства:</strong> при нанесении на воспаленную слизистую вызывают поверхностную коагуляцию (свертывание) белков. Образующаяся плотная белковая пленка защищает чувствительные нервные окончания от раздражения, сужает сосуды и уменьшает воспаление.
       <ul>
@@ -1045,20 +751,17 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
   </ol>
 </section>
 
-<!-- ============================================================ -->
-<!-- ЧАСТЬ IV. ХОЛИНЕРГИЧЕСКИЕ СИНАПСЫ (ЗАНЯТИЕ № 6) -->
-<!-- ============================================================ -->
-<section>
-  <div class="part-title">ЧАСТЬ IV · СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ ХОЛИНЕРГИЧЕСКИХ СИНАПСОВ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 6)</div>
+<section id="part4">
+  <div class="part-title"><span>Часть IV</span>СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ ХОЛИНЕРГИЧЕСКИХ СИНАПСОВ</div>
   <p>Медиатором в этих синапсах является <strong>ацетилхолин</strong>, который разрушается ферментом <strong>ацетилхолинэстеразой (АХЭ)</strong>.</p>
 
-  <h2>РАЗДЕЛ 1. ЛОКАЛИЗАЦИЯ ХОЛИНОРЕЦЕПТОРОВ</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6M12 9v6"/></svg>РАЗДЕЛ 1. ЛОКАЛИЗАЦИЯ ХОЛИНОРЕЦЕПТОРОВ</h2>
   <ul>
     <li><strong>М-холинорецепторы (мускариночувствительные):</strong> расположены в клетках исполнительных органов (эффекторов) в окончаниях парасимпатических нервов — круговая мышца радужки глаза, ресничная мышца, сердце (снижение ЧСС), бронхи (сужение), железы (усиление секреции слюнных, бронхиальных, желудочных, потовых желез), гладкая мускулатура ЖКТ, желчного и мочевого пузырей (повышение тонуса).</li>
     <li><strong>Н-холинорецепторы (никотиночувствительные):</strong> расположены в вегетативных ганглиях (симпатических и парасимпатических), мозговом слое надпочечников (выброс адреналина), синокаротидной зоне (рефлекторная стимуляция дыхания), скелетных мышцах (нервно-мышечные синапсы) и в ЦНС.</li>
   </ul>
 
-  <h2>РАЗДЕЛ 2. ХОЛИНОМИМЕТИКИ И АНТИХОЛИНЭСТЕРАЗНЫЕ СРЕДСТВА</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>РАЗДЕЛ 2. ХОЛИНОМИМЕТИКИ И АНТИХОЛИНЭСТЕРАЗНЫЕ СРЕДСТВА</h2>
 
   <h3>2.1. М-холиномиметики</h3>
   <p>Прямо стимулируют М-холинорецепторы, воспроизводя эффекты парасимпатической нервной системы.</p>
@@ -1084,7 +787,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     <li><strong>Необратимого действия:</strong> фосфорорганические соединения — ФОС (армин, а также боевые ОВ и инсектициды — дихлофос, карбофос). Вызывают тяжелейшие отравления.</li>
   </ul>
 
-  <h2>РАЗДЕЛ 3. ХОЛИНОБЛОКАТОРЫ (ХОЛИНОЛИТИКИ)</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>РАЗДЕЛ 3. ХОЛИНОБЛОКАТОРЫ (ХОЛИНОЛИТИКИ)</h2>
 
   <h3>3.1. М-холиноблокаторы (группа атропина)</h3>
   <p>Блокируют М-холинорецепторы, устраняя влияние парасимпатической нервной системы.</p>
@@ -1114,14 +817,11 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
   </ol>
 </section>
 
-<!-- ============================================================ -->
-<!-- ЧАСТЬ V. АДРЕНЕРГИЧЕСКИЕ СИНАПСЫ (ЗАНЯТИЕ № 7) -->
-<!-- ============================================================ -->
-<section>
-  <div class="part-title">ЧАСТЬ V · СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ АДРЕНЕРГИЧЕСКИХ СИНАПСОВ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 7)</div>
+<section id="part5">
+  <div class="part-title"><span>Часть V</span>СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ АДРЕНЕРГИЧЕСКИХ СИНАПСОВ</div>
   <p>Медиаторами в этих синапсах являются <strong>норадреналин</strong> и <strong>адреналин</strong>.</p>
 
-  <h2>РАЗДЕЛ 1. ЛОКАЛИЗАЦИЯ АДРЕНОРЕЦЕПТОРОВ</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>РАЗДЕЛ 1. ЛОКАЛИЗАЦИЯ АДРЕНОРЕЦЕПТОРОВ</h2>
   <ul>
     <li><strong>альфа1-адренорецепторы:</strong> гладкие мышцы кровеносных сосудов кожи, слизистых, внутренних органов (при возбуждении — сужение сосудов и повышение АД), радиальная мышца радужки глаза (расширение зрачка).</li>
     <li><strong>альфа2-адренорецепторы:</strong> пресинаптические мембраны нейронов (тормозят выброс норадреналина) и ЦНС (сосудодвигательный центр — торможение снижает АД).</li>
@@ -1129,7 +829,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     <li><strong>бета2-адренорецепторы:</strong> гладкие мышцы бронхов (расширение бронхов), матки (расслабление миометрия), сосудов скелетных мышц и сердца (расширение), печень (гликогенолиз — повышение уровня глюкозы в крови).</li>
   </ul>
 
-  <h2>РАЗДЕЛ 2. АДРЕНОМИМЕТИКИ И СИМПАТОМИМЕТИКИ</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>РАЗДЕЛ 2. АДРЕНОМИМЕТИКИ И СИМПАТОМИМЕТИКИ</h2>
 
   <h3>2.1. альфа-адреномиметики</h3>
   <ul>
@@ -1160,7 +860,7 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
     <li><strong>Применение:</strong> артериальная гипотензия, бронхиальная астма (профилактика), ринит. При повторном применении быстро развивается тахифилаксия; подлежит строгому учету.</li>
   </ul>
 
-  <h2>РАЗДЕЛ 3. АДРЕНОБЛОКАТОРЫ И СИМПАТОЛИТИКИ</h2>
+  <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="1.5"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>РАЗДЕЛ 3. АДРЕНОБЛОКАТОРЫ И СИМПАТОЛИТИКИ</h2>
 
   <h3>3.1. альфа-адреноблокаторы</h3>
   <ul>
@@ -1184,130 +884,98 @@ footer .ornament{color:var(--gold);font-size:1.5rem;}
   </ul>
 </section>
 
-<!-- ============================================================ -->
-<!-- ИНТЕРАКТИВ: КАЛЬКУЛЯТОР ДОЗ -->
-<!-- ============================================================ -->
 <section id="calc" class="interactive">
-  <h3>🧮 Калькулятор дозы вещества в растворе</h3>
-  <p style="text-align:center;">Рассчитай, сколько граммов действующего вещества содержится в растворе</p>
+  <span class="lab-tag" style="display:block;text-align:center;">Расчеты · Рецептура</span>
+  <h3>Калькулятор дозы вещества в растворе</h3>
+  <p style="text-align:center;">Рассчитай, сколько граммов действующего вещества в растворе</p>
   <div class="form-grid">
-    <div class="form-group"><label>Концентрация (%)</label><input type="number" step="0.01" id="c-percent" placeholder="Например: 0.1"></div>
-    <div class="form-group"><label>Объём (мл)</label><input type="number" step="0.1" id="c-volume" placeholder="Например: 10"></div>
+    <div class="form-group"><label>Концентрация (%)</label><input type="number" step="0.01" id="c-percent" placeholder="Напр. 0.1"></div>
+    <div class="form-group"><label>Объём (мл)</label><input type="number" step="0.1" id="c-volume" placeholder="Напр. 10"></div>
   </div>
-  <div style="text-align:center;">
-    <button onclick="calcDose()">Рассчитать</button>
-    <button class="secondary" onclick="resetCalc()">Сброс</button>
-  </div>
+  <div style="text-align:center;"><button onclick="calcDose()">Рассчитать</button><button class="secondary" onclick="resetCalc()">Сброс</button></div>
   <div class="calc-result" id="c-result"></div>
-  <div class="note" style="margin-top:1.5rem;background:rgba(251,247,236,.1);color:var(--cream);border-color:var(--gold);">
-    <strong style="color:var(--gold);">Формула:</strong> в 100 мл X% раствора содержится X г вещества → масса = (X × V) / 100
-  </div>
+  <div class="note" style="margin-top:1.5rem;"><strong>Формула:</strong> в 100 мл X% раствора содержится X г вещества → масса = (X × V) / 100</div>
 </section>
 
-<!-- ============================================================ -->
-<!-- ИНТЕРАКТИВ: ТЕСТ -->
-<!-- ============================================================ -->
 <section id="quiz" class="interactive">
-  <h3>🎯 Мини-тест по фармакологии</h3>
-  <p style="text-align:center;">Проверь себя! Нажимай на правильный вариант</p>
+  <span class="lab-tag" style="display:block;text-align:center;">Самопроверка</span>
+  <h3>Мини-тест по фармакологии</h3>
+  <p style="text-align:center;">Нажимай на правильный вариант</p>
   <div id="quiz-box"></div>
-  <div style="text-align:center;margin-top:1rem;">
-    <strong style="color:var(--gold);font-size:1.2rem;">Правильных: <span id="score">0</span> / <span id="total">0</span></strong>
-  </div>
+  <div style="text-align:center;margin-top:1rem;"><strong style="color:var(--green);font-size:1.2rem;">Правильных: <span id="score">0</span> / <span id="total">0</span></strong></div>
 </section>
 
-</div><!-- /container -->
+</div>
 
 <footer>
-  <div class="ornament">❦</div>
-  <p><strong>Интерактивный конспект по фармакологии</strong></p>
-  <p style="opacity:.7;font-size:.9rem;">Занятия № 1–7 · Введение, общая фармакология, периферическая нервная система</p>
+  <div class="orn">❦ ❦ ❦</div>
+  <p><strong>Научный атлас по фармакологии</strong></p>
+  <p style="opacity:.7;font-size:.9rem;">Введение · Рецептура · Общая фармакология · Периферическая нервная система</p>
 </footer>
 
 <script>
-/* ============ РЕЦЕПТ ============ */
+/* ===== РЕЦЕПТ ===== */
 function genRecipe(){
   const lpu=document.getElementById('r-lpu').value||'ГБУЗ «Городская клиническая больница №1»';
   const date=document.getElementById('r-date').value||new Date().toLocaleDateString('ru-RU');
-  const pat=document.getElementById('r-patient').value||'_________________________________';
+  const pat=document.getElementById('r-patient').value||'___________________________';
   const age=document.getElementById('r-age').value||'___ лет';
-  const doc=document.getElementById('r-doctor').value||'_________________________________';
+  const doc=document.getElementById('r-doctor').value||'___________________________';
   const sub=document.getElementById('r-substance').value||'Acidi acetylsalicylici';
   const dose=document.getElementById('r-dose').value||'0,5';
   const qty=document.getElementById('r-qty').value||'20';
   const form=document.getElementById('r-form').value;
   const sign=document.getElementById('r-sign').value||'По назначению врача';
-
-  let subscript='';
-  if(form==='in pulveribus') subscript=`Misce, fiat pulvis.\nDa tales doses numero ${qty} in charta alba`;
-  else if(form==='unguentum') subscript=`Unguento, fiat pasta.\nDentur tales dosis numero ${qty}`;
-  else if(form==='in ampullis') subscript=`Dentur tales doses numero ${qty} in ampullis\nSterilisetur!`;
-  else subscript=`Dentur tales doses numero ${qty} ${form}`;
-
+  let subsc='';
+  if(form==='in pulveribus') subsc=`Misce, fiat pulvis.\nDa tales doses numero ${qty} in charta alba`;
+  else if(form==='unguentum') subsc=`Unguento, fiat pasta.\nDentur tales dosis numero ${qty}`;
+  else if(form==='in ampullis') subsc=`Dentur tales doses numero ${qty} in ampullis\nSterilisetur!`;
+  else subsc=`Dentur tales doses numero ${qty} ${form}`;
   const out=document.getElementById('recipe-output');
-  out.textContent =
-`${lpu}
-Адрес: ____________________________
-Дата: ${date}
-Пациент: ${pat}, ${age}
-
-Rp.: ${sub} ${dose}
-${subscript}
-S.: ${sign}
-
-Врач: ${doc}  ___________/${doc.split(' ')[0]}/
-МП`;
+  out.textContent=`${lpu}\nАдрес: ____________________________\nДата: ${date}\nПациент: ${pat}, ${age}\n\nRp.: ${sub} ${dose}\n${subsc}\nS.: ${sign}\n\nВрач: ${doc}   ___________/${doc.split(' ')[0]}/\nМП`;
   out.classList.add('show');
   out.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function clearRecipe(){
-  ['r-lpu','r-date','r-patient','r-age','r-doctor','r-substance','r-dose','r-qty','r-sign'].forEach(id=>document.getElementById(id).value='');
+  ['r-lpu','r-date','r-patient','r-age','r-doctor','r-substance','r-dose','r-qty','r-sign'].forEach(i=>document.getElementById(i).value='');
   document.getElementById('recipe-output').classList.remove('show');
 }
 
-/* ============ ФАРМАКОКИНЕТИКА ============ */
+/* ===== ФАРМАКОКИНЕТИКА ===== */
 const paths={
-  peroral:{t:'👄 Пероральный путь (per os)',d:'Самый частый, естественный и безопасный путь. Используемые ЛФ: твердые (таблетки, драже, капсулы, порошки, гранулы) и жидкие (растворы, капли, микстуры, настойки, настои, отвары, суспензии, эмульсии). Эффект развивается медленно (через 30–60 минут). Всасывание идет в тонком кишечнике, откуда через воротную вену ЛВ попадает в печень, где часть вещества разрушается (эффект первого прохождения). Не подходит при рвоте, бессознательном состоянии и поражениях ЖКТ.'},
-  sublingual:{t:'👅 Сублингвальный и трансбуккальный путь',d:'Сублингвально — под язык (sub linguam), трансбуккально — за щеку. Используемые ЛФ: твердые (таблетки для рассасывания, капсулы) и жидкие (капли, спреи — например, раствор нитроглицерина). Слизистая оболочка рта богато снабжена сосудами. ЛВ всасывается сразу в системный кровоток, минуя печень и агрессивную среду желудка. Эффект наступает очень быстро (через 1–3 минуты), как при внутривенном введении.'},
-  rectal:{t:'💊 Ректальный путь (per rectum)',d:'Через прямую кишку. Используемые ЛФ: мягкие (ректальные суппозитории) и жидкие (лекарственные клизмы объемом 50–100 мл). Около 50% дозы всасывается по нижним геморроидальным венам, минуя печень. Применяется при рвоте, нарушении глотания, в педиатрии. Действие наступает через 10–15 минут.'},
-  subcut:{t:'📍 Подкожный путь (п/к)',d:'Инъекционный путь с нарушением целостности кожных покровов. Используемые ЛФ: стерильные водные растворы. Всасывание через 10–15 мин. Вводят только водные растворы (масляные и гипертонические вызывают некроз). Типичные места: наружная поверхность плеча, переднебоковая поверхность бедра, подлопаточная область, передняя брюшная стенка.'},
-  intramus:{t:'💪 Внутримышечный путь (в/м)',d:'Инъекционный путь. Эффект через 10–15 мин. Можно вводить водные, масляные растворы и суспензии (создание «депо» препарата). Типичные места: верхний наружный квадрант ягодицы, средняя треть бедра, дельтовидная мышца.'},
-  intraven:{t:'🩸 Внутривенный путь (в/в)',d:'Эффект наступает мгновенно (1–3 мин), биодоступность 100%. Категорически запрещено вводить масляные растворы и суспензии (риск жировой или механической эмболии сосудов!). Применяется в неотложной терапии, при бессознательном состоянии, когда необходим быстрый эффект.'},
-  inhal:{t:'🌬️ Ингаляционный путь',d:'Вдыхание. Используемые ЛФ: газообразные вещества, летучие жидкости (средства для наркоза), аэрозоли (растворы, суспензии), мелкодисперсные твердые порошки (ингаляторы-спинхалеры). Огромная площадь всасывания легочных альвеол обеспечивает быстрое наступление как местного (бронхолитики), так и резорбтивного эффекта.'},
-  local:{t:'🧴 Наружный и местный пути',d:'Нанесение на кожу и слизистые (глазные, ушные, назальные жидкие капли, мягкие мази, пасты, линименты, твердые присыпки). Действие развивается непосредственно в месте нанесения препарата.'}
+  peroral:{t:'Пероральный путь (per os)',d:'Самый частый, естественный и безопасный путь. Используемые ЛФ: твердые (таблетки, драже, капсулы, порошки, гранулы) и жидкие (растворы, капли, микстуры, настойки, настои, отвары, суспензии, эмульсии). Эффект развивается медленно (через 30–60 минут). Всасывание идет в тонком кишечнике, откуда через воротную вену ЛВ попадает в печень, где часть вещества разрушается (эффект первого прохождения). Не подходит при рвоте, бессознательном состоянии и поражениях ЖКТ.'},
+  sublingual:{t:'Сублингвальный и трансбуккальный путь',d:'Сублингвально — под язык (sub linguam), трансбуккально — за щеку. Используемые ЛФ: твердые (таблетки для рассасывания, капсулы) и жидкие (капли, спреи — например, раствор нитроглицерина). Слизистая оболочка рта богато снабжена сосудами. ЛВ всасывается сразу в системный кровоток, минуя печень и агрессивную среду желудка. Эффект наступает очень быстро (через 1–3 минуты), как при внутривенном введении.'},
+  rectal:{t:'Ректальный путь (per rectum)',d:'Через прямую кишку. Используемые ЛФ: мягкие (ректальные суппозитории) и жидкие (лекарственные клизмы объемом 50–100 мл). Около 50% дозы всасывается по нижним геморроидальным венам, минуя печень. Применяется при рвоте, нарушении глотания, в педиатрии. Действие наступает через 10–15 минут.'},
+  subcut:{t:'Подкожный путь (п/к)',d:'Инъекционный путь с нарушением целостности кожных покровов. Используемые ЛФ: стерильные водные растворы. Всасывание через 10–15 мин. Вводят только водные растворы (масляные и гипертонические вызывают некроз). Типичные места: наружная поверхность плеча, переднебоковая поверхность бедра, подлопаточная область, передняя брюшная стенка.'},
+  intramus:{t:'Внутримышечный путь (в/м)',d:'Инъекционный путь. Эффект через 10–15 мин. Можно вводить водные, масляные растворы и суспензии (создание «депо» препарата). Типичные места: верхний наружный квадрант ягодицы, средняя треть бедра, дельтовидная мышца.'},
+  intraven:{t:'Внутривенный путь (в/в)',d:'Эффект наступает мгновенно (1–3 мин), биодоступность 100%. Категорически запрещено вводить масляные растворы и суспензии (риск жировой или механической эмболии сосудов!). Применяется в неотложной терапии, при бессознательном состоянии, когда необходим быстрый эффект.'},
+  inhal:{t:'Ингаляционный путь',d:'Вдыхание. Используемые ЛФ: газообразные вещества, летучие жидкости (средства для наркоза), аэрозоли (растворы, суспензии), мелкодисперсные твердые порошки (ингаляторы-спинхалеры). Огромная площадь всасывания легочных альвеол обеспечивает быстрое наступление как местного (бронхолитики), так и резорбтивного эффекта.'},
+  local:{t:'Наружный и местный пути',d:'Нанесение на кожу и слизистые (глазные, ушные, назальные жидкие капли, мягкие мази, пасты, линименты, твердые присыпки). Действие развивается непосредственно в месте нанесения препарата.'}
 };
-document.querySelectorAll('.diagram-card').forEach(card=>{
-  card.addEventListener('click',()=>{
-    const p=paths[card.dataset.path];
-    const box=document.getElementById('path-detail');
-    box.innerHTML=`<h4>${p.t}</h4><p>${p.d}</p>`;
-    box.classList.add('show');
+document.querySelectorAll('.diagram-card').forEach(c=>{
+  c.addEventListener('click',()=>{
+    const p=paths[c.dataset.path];const b=document.getElementById('path-detail');
+    b.innerHTML=`<h4>${p.t}</h4><p>${p.d}</p>`;b.classList.add('show');
+    b.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
 });
 
-/* ============ КАЛЬКУЛЯТОР ============ */
+/* ===== КАЛЬКУЛЯТОР ===== */
 function calcDose(){
   const p=parseFloat(document.getElementById('c-percent').value);
   const v=parseFloat(document.getElementById('c-volume').value);
-  const res=document.getElementById('c-result');
-  if(isNaN(p)||isNaN(v)){res.innerHTML='⚠ Введи оба значения';res.classList.add('show');return;}
-  const g=(p*v)/100;
-  const mg=g*1000;
-  res.innerHTML=`В <strong>${v} мл</strong> <strong>${p}%</strong> раствора содержится:<br><strong>${g.toFixed(4)} г</strong> (${mg.toFixed(2)} мг) действующего вещества`;
-  res.classList.add('show');
+  const r=document.getElementById('c-result');
+  if(isNaN(p)||isNaN(v)){r.innerHTML='⚠ Введи оба значения';r.classList.add('show');return;}
+  const g=(p*v)/100,mg=g*1000;
+  r.innerHTML=`В <strong>${v} мл</strong> <strong>${p}%</strong> раствора содержится:<br><strong>${g.toFixed(4)} г</strong> (${mg.toFixed(2)} мг) действующего вещества`;
+  r.classList.add('show');
 }
-function resetCalc(){
-  document.getElementById('c-percent').value='';
-  document.getElementById('c-volume').value='';
-  document.getElementById('c-result').classList.remove('show');
-}
+function resetCalc(){document.getElementById('c-percent').value='';document.getElementById('c-volume').value='';document.getElementById('c-result').classList.remove('show');}
 
-/* ============ АККОРДЕОН ============ */
-document.querySelectorAll('.acc-head').forEach(h=>{
-  h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
-});
+/* ===== АККОРДЕОН ===== */
+document.querySelectorAll('.acc-head').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
 
-/* ============ ТЕСТ ============ */
+/* ===== ТЕСТ ===== */
 const quiz=[
   {q:'Что означает «Rp.:» в рецепте?',a:['Recipe — Возьми','Receptum — Рецепт','Recens — Свежий','Repete — Повторить'],c:0},
   {q:'Какой путь введения даёт эффект через 1–3 минуты?',a:['Пероральный','Сублингвальный','Ректальный','Кожный'],c:1},
@@ -1321,20 +989,13 @@ const quiz=[
   {q:'Сколько мл в чайной ложке?',a:['3 мл','5 мл','10 мл','15 мл'],c:1}
 ];
 let score=0;
-const qb=document.getElementById('quiz-box');
-qb.innerHTML=quiz.map((item,i)=>`
-  <div class="quiz-q">
-    <p>${i+1}. ${item.q}</p>
-    ${item.a.map((opt,j)=>`<button class="quiz-opt" onclick="checkAns(${i},${j},this)">${opt}</button>`).join('')}
-  </div>
-`).join('');
+document.getElementById('quiz-box').innerHTML=quiz.map((it,i)=>`<div class="quiz-q"><p>${i+1}. ${it.q}</p>${it.a.map((o,j)=>`<button class="quiz-opt" onclick="checkAns(${i},${j},this)">${o}</button>`).join('')}</div>`).join('');
 document.getElementById('total').textContent=quiz.length;
 function checkAns(qi,ai,btn){
-  const correct=quiz[qi].c;
-  const opts=btn.parentElement.querySelectorAll('.quiz-opt');
+  const c=quiz[qi].c,opts=btn.parentElement.querySelectorAll('.quiz-opt');
   opts.forEach(o=>o.disabled=true);
-  if(ai===correct){btn.classList.add('correct');score++;document.getElementById('score').textContent=score;}
-  else{btn.classList.add('wrong');opts[correct].classList.add('correct');}
+  if(ai===c){btn.classList.add('correct');score++;document.getElementById('score').textContent=score;}
+  else{btn.classList.add('wrong');opts[c].classList.add('correct');}
 }
 </script>
 </body>
