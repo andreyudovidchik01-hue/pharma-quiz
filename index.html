@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фармакология — Полный интерактивный конспект</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=PT+Serif:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f5efe0;
+  --paper:#fbf7ec;
+  --ink:#2b1d14;
+  --wine:#6b1f2a;
+  --gold:#b8893b;
+  --sage:#5a7a5f;
+  --accent:#8c3a2e;
+  --shadow:0 6px 20px rgba(43,29,20,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'PT Serif',serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.75;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(184,137,59,.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(107,31,42,.06) 0%, transparent 40%);
+  overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+.hero{
+  background:linear-gradient(135deg,#3a1f18 0%,#6b1f2a 50%,#3a1f18 100%);
+  color:var(--cream);
+  padding:4rem 1.5rem 3rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:4px double var(--gold);
+}
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 10v40M10 30h40' stroke='%23b8893b' stroke-width='.5' opacity='.2'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:900;
+  letter-spacing:2px;
+  position:relative;
+  text-shadow:2px 2px 0 rgba(0,0,0,.3);
+}
+.hero .subtitle{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  margin-top:.8rem;
+  position:relative;
+}
+.hero .ornament{
+  font-size:2rem;
+  color:var(--gold);
+  margin-top:1rem;
+  position:relative;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--paper);
+  border-bottom:2px solid var(--gold);
+  box-shadow:var(--shadow);
+  padding:.8rem 1rem;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.5rem;
+  max-width:1300px;
+  margin:0 auto;
+}
+nav a{
+  text-decoration:none;
+  color:var(--ink);
+  font-weight:700;
+  padding:.5rem 1rem;
+  border-radius:6px;
+  transition:all .3s;
+  font-size:.95rem;
+  border:1px solid transparent;
+}
+nav a:hover{
+  background:var(--wine);
+  color:var(--cream);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 1.2rem;
+}
+
+/* ===== SECTIONS ===== */
+section{
+  background:var(--paper);
+  margin:2.5rem 0;
+  padding:2.5rem;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(184,137,59,.3);
+  position:relative;
+}
+section::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--wine),var(--gold),var(--wine));
+  border-radius:12px 12px 0 0;
+}
+.part-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.5rem,4vw,2.2rem);
+  color:var(--wine);
+  text-align:center;
+  margin-bottom:2rem;
+  padding-bottom:1rem;
+  border-bottom:2px double var(--gold);
+}
+h2{
+  font-family:'Playfair Display',serif;
+  color:var(--wine);
+  font-size:clamp(1.4rem,3vw,1.9rem);
+  margin:1.8rem 0 1rem;
+  padding-left:.8rem;
+  border-left:5px solid var(--gold);
+}
+h3{
+  font-family:'Playfair Display',serif;
+  color:var(--accent);
+  font-size:clamp(1.15rem,2.5vw,1.45rem);
+  margin:1.5rem 0 .8rem;
+}
+h4{
+  color:var(--sage);
+  font-size:1.15rem;
+  margin:1.2rem 0 .5rem;
+  font-style:italic;
+}
+p{margin-bottom:1rem;text-align:justify;}
+ul,ol{margin-left:1.8rem;margin-bottom:1rem;}
+li{margin-bottom:.55rem;}
+strong{color:var(--wine);}
+em{color:var(--accent);}
+
+/* ===== RECIPE BLOCKS ===== */
+.recipe{
+  background:#fffdf5;
+  border:2px dashed var(--gold);
+  border-radius:8px;
+  padding:1.2rem 1.5rem;
+  margin:1rem 0;
+  font-family:'Courier New',monospace;
+  font-size:1rem;
+  color:var(--ink);
+  box-shadow:inset 0 0 20px rgba(184,137,59,.08);
+  position:relative;
+}
+.recipe::before{
+  content:"℞";
+  position:absolute;
+  top:-12px;left:15px;
+  background:var(--gold);
+  color:var(--cream);
+  width:28px;height:28px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;
+  font-size:1.1rem;
+}
+.recipe strong{color:var(--wine);}
+
+/* ===== INFO BOXES ===== */
+.note{
+  background:rgba(184,137,59,.12);
+  border-left:5px solid var(--gold);
+  padding:1rem 1.2rem;
+  margin:1.2rem 0;
+  border-radius:6px;
+}
+.warning{
+  background:rgba(107,31,42,.1);
+  border-left:5px solid var(--wine);
+  padding:1rem 1.2rem;
+  margin:1.2rem 0;
+  border-radius:6px;
+}
+.success{
+  background:rgba(90,122,95,.12);
+  border-left:5px solid var(--sage);
+  padding:1rem 1.2rem;
+  margin:1.2rem 0;
+  border-radius:6px;
+}
+
+/* ===== INTERACTIVE BOX ===== */
+.interactive{
+  background:linear-gradient(135deg,#3a1f18 0%,#6b1f2a 100%);
+  color:var(--cream);
+  padding:2.5rem;
+  border-radius:12px;
+  margin:2.5rem 0;
+  box-shadow:0 10px 30px rgba(58,31,24,.3);
+  border:3px double var(--gold);
+}
+.interactive h2,.interactive h3{color:var(--gold);border:none;padding:0;}
+.interactive h3{border-bottom:2px double var(--gold);padding-bottom:.5rem;text-align:center;}
+.interactive p{text-align:left;}
+
+/* ===== FORM ===== */
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1rem;
+  margin:1.5rem 0;
+}
+.form-group{display:flex;flex-direction:column;}
+label{
+  font-weight:700;
+  margin-bottom:.4rem;
+  color:var(--gold);
+  font-size:.9rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+input,select,textarea{
+  padding:.7rem;
+  border:2px solid rgba(184,137,59,.4);
+  border-radius:6px;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'PT Serif',serif;
+  font-size:1rem;
+  transition:border-color .3s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(184,137,59,.2);
+}
+button{
+  background:var(--gold);
+  color:var(--ink);
+  padding:.8rem 1.8rem;
+  border:none;
+  border-radius:30px;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  transition:all .3s;
+  margin:.4rem;
+  font-family:'PT Serif',serif;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+button:hover{
+  background:var(--cream);
+  transform:translateY(-3px);
+  box-shadow:0 6px 16px rgba(0,0,0,.3);
+}
+button.secondary{background:transparent;color:var(--cream);border:2px solid var(--gold);}
+button.secondary:hover{background:var(--gold);color:var(--ink);}
+
+/* ===== RECIPE OUTPUT ===== */
+#recipe-output{
+  background:var(--paper);
+  color:var(--ink);
+  padding:1.5rem;
+  border-radius:8px;
+  margin-top:1.5rem;
+  font-family:'Courier New',monospace;
+  white-space:pre-wrap;
+  border:3px double var(--wine);
+  display:none;
+  animation:fadeSlide .5s;
+  line-height:1.9;
+}
+#recipe-output.show{display:block;}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(-10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== DIAGRAM (PHARMACOKINETICS) ===== */
+.diagram{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+  margin:2rem 0;
+}
+.diagram-card{
+  background:var(--paper);
+  color:var(--ink);
+  padding:1.2rem;
+  border-radius:10px;
+  border:2px solid var(--gold);
+  cursor:pointer;
+  transition:all .3s;
+  text-align:center;
+}
+.diagram-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(107,31,42,.25);
+  background:var(--wine);
+  color:var(--cream);
+}
+.diagram-card:hover h4{color:var(--gold);}
+.diagram-card .icon{font-size:2.5rem;margin-bottom:.5rem;}
+.diagram-card h4{color:var(--wine);margin:0 0 .3rem;}
+.diagram-card p{font-size:.9rem;margin:0;text-align:center;}
+
+#path-detail{
+  background:var(--paper);
+  color:var(--ink);
+  padding:1.5rem;
+  border-radius:10px;
+  margin-top:1.5rem;
+  border-left:6px solid var(--gold);
+  display:none;
+  animation:fadeSlide .4s;
+}
+#path-detail.show{display:block;}
+#path-detail h4{color:var(--wine);margin-top:0;}
+
+/* ===== TABS ===== */
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  margin-bottom:1.5rem;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:.5rem;
+}
+.tab{
+  background:transparent;
+  color:var(--wine);
+  border:2px solid var(--gold);
+  border-radius:25px;
+  padding:.5rem 1.2rem;
+  cursor:pointer;
+  font-size:.9rem;
+  transition:all .3s;
+  box-shadow:none;
+}
+.tab:hover{background:rgba(184,137,59,.2);transform:none;}
+.tab.active{background:var(--wine);color:var(--cream);border-color:var(--wine);}
+.tab-content{display:none;animation:fadeSlide .4s;}
+.tab-content.active{display:block;}
+
+/* ===== ACCORDION ===== */
+.acc-item{
+  background:var(--paper);
+  border:1px solid rgba(184,137,59,.4);
+  border-radius:8px;
+  margin-bottom:.6rem;
+  overflow:hidden;
+}
+.acc-head{
+  padding:1rem 1.3rem;
+  cursor:pointer;
+  font-weight:700;
+  color:var(--wine);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:background .3s;
+}
+.acc-head:hover{background:rgba(184,137,59,.1);}
+.acc-head::after{
+  content:"+";
+  font-size:1.5rem;
+  color:var(--gold);
+  transition:transform .3s;
+}
+.acc-item.open .acc-head::after{transform:rotate(45deg);}
+.acc-body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+  padding:0 1.3rem;
+}
+.acc-item.open .acc-body{
+  max-height:3000px;
+  padding:0 1.3rem 1.3rem;
+}
+
+/* ===== CALCULATOR ===== */
+.calc-result{
+  background:var(--paper);
+  color:var(--ink);
+  padding:1.2rem;
+  border-radius:8px;
+  margin-top:1rem;
+  border:2px solid var(--sage);
+  display:none;
+  font-size:1.1rem;
+  text-align:center;
+}
+.calc-result.show{display:block;animation:fadeSlide .4s;}
+.calc-result strong{color:var(--wine);font-size:1.3rem;}
+
+/* ===== QUIZ ===== */
+.quiz-q{
+  background:var(--paper);
+  color:var(--ink);
+  padding:1.2rem;
+  border-radius:8px;
+  margin-bottom:1rem;
+  border-left:5px solid var(--gold);
+}
+.quiz-q p{font-weight:700;margin-bottom:.8rem;}
+.quiz-opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  color:var(--ink);
+  border:2px solid rgba(184,137,59,.4);
+  padding:.6rem 1rem;
+  margin:.4rem 0;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all .3s;
+  box-shadow:none;
+}
+.quiz-opt:hover{background:rgba(184,137,59,.15);transform:none;}
+.quiz-opt.correct{background:rgba(90,122,95,.3);border-color:var(--sage);}
+.quiz-opt.wrong{background:rgba(107,31,42,.2);border-color:var(--wine);}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#2b1d14;
+  color:var(--cream);
+  text-align:center;
+  padding:2.5rem 1rem;
+  margin-top:3rem;
+  border-top:4px double var(--gold);
+}
+footer .ornament{color:var(--gold);font-size:1.5rem;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  section{padding:1.5rem;}
+  .interactive{padding:1.5rem;}
+  nav ul{gap:.3rem;}
+  nav a{padding:.4rem .7rem;font-size:.85rem;}
+  .container{padding:1rem .8rem;}
+  .recipe{padding:1rem;font-size:.9rem;}
+}
+@media(max-width:480px){
+  .hero{padding:2.5rem 1rem;}
+  .diagram{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>⚕ Фармакология</h1>
+  <p class="subtitle">Полный интерактивный конспект · Занятия № 1–7</p>
+  <div class="ornament">❦ ❦ ❦</div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#part1">I. Введение</a></li>
+    <li><a href="#recipe-sim">📝 Рецепт</a></li>
+    <li><a href="#part2">II. Общая фармакология</a></li>
+    <li><a href="#pharma-diagram">🔄 Пути введения</a></li>
+    <li><a href="#part3">III. Афферентные нервы</a></li>
+    <li><a href="#part4">IV. Холинорецепторы</a></li>
+    <li><a href="#part5">V. Адренорецепторы</a></li>
+    <li><a href="#calc">🧮 Калькулятор</a></li>
+    <li><a href="#quiz">🎯 Тест</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ I. ВВЕДЕНИЕ В ФАРМАКОЛОГИЮ, ОБЩАЯ РЕЦЕПТУРА -->
+<!-- ============================================================ -->
+<section id="part1">
+  <div class="part-title">ЧАСТЬ I · ВВЕДЕНИЕ В ФАРМАКОЛОГИЮ, ОБЩАЯ РЕЦЕПТУРА И ЛЕКАРСТВЕННЫЕ ФОРМЫ (ЗАНЯТИЯ № 1–3)</div>
+
+  <h2>РАЗДЕЛ 1. БАЗОВЫЕ ПОНЯТИЯ ФАРМАКОЛОГИИ И СТРУКТУРА РЕЦЕПТА</h2>
+
+  <h3>1.1. Основные термины</h3>
+  <ul>
+    <li><strong>Лекарственное вещество (ЛВ)</strong> — индивидуальное химическое соединение или биологически активное вещество природного, синтетического или биотехнологического происхождения, используемое для профилактики, диагностики и лечения заболеваний (например, <em>Acidum acetylsalicylicum</em> — ацетилсалициловая кислота).</li>
+    <li><strong>Лекарственное средство (ЛС)</strong> — одно или несколько лекарственных веществ, разрешенных в установленном порядке для применения в медицинской практике. Понятие более широкое, чем ЛВ (включает в себя само вещество, вспомогательные компоненты и лекарственное растительное сырье).</li>
+    <li><strong>Лекарственная форма (ЛФ)</strong> — придаваемое лекарственному средству удобное для практического применения состояние, при котором достигается необходимый лечебный эффект (таблетки, мази, растворы, суппозитории и т. д.).</li>
+    <li><strong>Лекарственный препарат (ЛП)</strong> — лекарственное средство в виде определенной лекарственной формы, готовое к применению (например, таблетки ацетилсалициловой кислоты по 0,5 г).</li>
+  </ul>
+
+  <h3>1.2. Источники получения лекарственных средств</h3>
+  <ol>
+    <li><strong>Природные источники:</strong>
+      <ul>
+        <li><em>Растительное сырье:</em> листья, корни, кора, трава, цветки (настойка красавки, отвар коры дуба).</li>
+        <li><em>Животное сырье:</em> органы и ткани животных, продукты их жизнедеятельности (инсулин, гепарин, пчелиный яд).</li>
+        <li><em>Минеральные вещества:</em> неорганические соединения (магния сульфат, натрия хлорид, белая глина).</li>
+        <li><em>Продукты жизнедеятельности микроорганизмов и грибов:</em> антибиотики (пенициллины, гентамицин).</li>
+      </ul>
+    </li>
+    <li><strong>Синтетические источники:</strong> вещества, полученные путем направленного химического синтеза (прокаин, нитрофурал, сульфаниламиды).</li>
+    <li><strong>Биотехнологические (генно-инженерные) источники:</strong> рекомбинантные белки, моноклональные антитела, человеческий генно-инженерный инсулин.</li>
+  </ol>
+
+  <h3>1.3. Группы хранения и учета препаратов</h3>
+  <ul>
+    <li><strong>Наркотические и психотропные вещества (Список А / строгий предметно-количественный учет):</strong> вещества, вызывающие лекарственную зависимость (эйфорию, привыкание) и опасные для жизни при передозировке (морфин, фентанил). Хранятся в сейфах с соблюдением особых правил допуска.</li>
+    <li><strong>Сильнодействующие и ядовитые вещества:</strong> препараты, требующие особой осторожности при дозировании, так как незначительное превышение терапевтической дозы вызывает тяжелое отравление или смерть (атропина сульфат, строфантин).</li>
+    <li><strong>Общий список (Список Б и препараты безрецептурного/обычного рецептурного отпуска):</strong> основная масса лекарственных средств, хранящихся по фармакологическим группам или в алфавитном порядке.</li>
+  </ul>
+
+  <h3>1.4. Рецепт и его структура</h3>
+  <p><strong>Рецепт</strong> — это письменное обращение врача (или фельдшера/акушерки в пределах компетенции) в аптеку об изготовлении и отпуске лекарственного препарата с указанием способа его применения. Это юридический, медицинский и финансовый документ.</p>
+  <p><strong>Обязательные части рецепта:</strong></p>
+  <ol>
+    <li><strong>Inscriptio (надпись)</strong> — штамп лечебно-профилактического учреждения (ЛПУ) с его наименованием, адресом и кодом.</li>
+    <li><strong>Datum</strong> — дата выписки рецепта (число, месяц, год).</li>
+    <li><strong>Nomen aegroti</strong> — фамилия, инициалы и возраст пациента (для детей до 1 года указывается количество месяцев).</li>
+    <li><strong>Nomen medici</strong> — фамилия и инициалы врача.</li>
+    <li><strong>Invocatio</strong> — обращение врача к фармацевту: <em>Rp.:</em> (Recipe — «Возьми»).</li>
+    <li><strong>Designatio materiarum</strong> — обозначение лекарственных веществ (на латинском языке в родительном падеже с большой буквы) и их количеств (справа от названия).
+      <div class="note"><strong>Примечание:</strong> Твердые и сыпучие вещества выписывают в граммах и долях грамма (например: 0,5; 0,015). Жидкие — в миллилитрах (10 ml), каплях (gtts. X) или граммах. Антибиотики и гормоны могут дозироваться в единицах действия (100 000 ЕД).</div>
+    </li>
+    <li><strong>Subscriptio</strong> — предписание фармацевту о том, какую лекарственную форму изготовить, сколько доз выдать и в какую упаковку поместить (Misce, ut fiat pulvis — Смешай, чтобы образовался порошок; Da tales doses numero 20 — Выдай таких доз числом 20).</li>
+    <li><strong>Signatura</strong> — обозначение (S.: — Signa — «Обозначь»): способ применения лекарства на русском (или государственном) языке. Указывается путь введения, разовая доза, кратность и время приема (до/после еды).</li>
+    <li><strong>Личная подпись и печать врача</strong> (а при необходимости — печать ЛПУ «Для рецептов» или гербовая печать).</li>
+  </ol>
+
+  <h3>1.5. Формы рецептурных бланков</h3>
+  <ul>
+    <li><strong>Бланк формы 1</strong> — для выписывания лекарственных средств и перевязочных материалов за полную стоимость (обычный рецепт).</li>
+    <li><strong>Специальный рецептурный бланк</strong> (розового/защищенного образца с серией и номером) — для выписывания наркотических средств и психотропных веществ.</li>
+    <li><strong>Льготный рецептурный бланк</strong> — для выписывания препаратов бесплатно или на льготных условиях (оплата из средств бюджета).</li>
+  </ul>
+
+  <h2>РАЗДЕЛ 2. ТВЕРДЫЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 1)</h2>
+  <p>К твердым ЛФ относятся порошки, таблетки, драже, капсулы, гранулы, сборы.</p>
+
+  <h3>2.1. Порошки (Pulveres, род. п. ед. ч. — Pulveris)</h3>
+  <p>Твердая ЛФ для внутреннего или наружного применения, обладающая свойством сыпучести.</p>
+  <ul>
+    <li><strong>Способы получения:</strong> измельчение (pulveratio) сухих веществ в ступках или на мельницах и их тщательное смешивание.</li>
+    <li><strong>Классификация:</strong>
+      <ul>
+        <li><em>По составу:</em> простые (из 1 вещества) и сложные (из 2 и более веществ).</li>
+        <li><em>По дозированию:</em> неразделенные (выписывают общей массой от 5,0 до 100,0 г, чаще для наружного применения — присыпки) и разделенные (дозированные на отдельные приемы, массой от 0,1 до 1,0 г; если масса меньше 0,1 г, добавляют наполнитель — сахар или глюкозу до 0,2–0,3 г).</li>
+      </ul>
+    </li>
+    <li><strong>Правила выписывания:</strong>
+      <ul>
+        <li><em>Неразделенный порошок:</em> выписывают сокращенно или развернуто, указывая общую массу. В Signatura пишут способ нанесения.</li>
+        <li><em>Разделенный порошок:</em> существует два способа — распределительный (указывают дозу вещества на 1 прием и пишут Da tales doses numero...) и разделительный (указывают общую массу на все приемы и пишут Divide in partes aequales numero... — применяется редко). Если порошок содержит летучие, гигроскопичные или красящие вещества, его отпускают в вощеной/парафинированной бумаге (in charta cerata / paraffinata) или в капсулах (in capsulis).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.2. Таблетки (Tabulettae, род. п. мн. ч. — Tabulettarum)</h3>
+  <p>Твердая дозированная ЛФ, получаемая заводским путем путем прессования лекарственных и вспомогательных веществ (крахмал, тальк, сахар).</p>
+  <p><strong>Правила выписывания (2 основных способа):</strong></p>
+  <ol>
+    <li><em>С указанием лекарственной формы после Rp.:</em>
+      <div class="recipe"><strong>Rp.:</strong> Tab. Vicasoli 0,015 N. 20 (или D. t. d. N. 20)<br><strong>S.</strong> По 1 таблетке 2 раза в день.</div>
+    </li>
+    <li><em>Сначала вещество, затем предписание образовать таблетки (развернутый):</em>
+      <div class="recipe"><strong>Rp.:</strong> Vicasoli 0,015<br><strong>D. t. d. N. 20 in tabulettis</strong><br><strong>S.</strong> По 1 таблетке 2 раза в день.</div>
+    </li>
+  </ol>
+  <div class="note"><strong>Сложные официнальные таблетки с торговым названием выписывают без указания дозы:</strong>
+    <div class="recipe"><strong>Rp.:</strong> Tab. «Cytramonum» N. 12<br><strong>D. S.</strong> По 1 таблетке 2 раза в день.</div>
+  </div>
+
+  <h3>2.3. Драже (Dragee — не склоняется)</h3>
+  <p>Твердая дозированная ЛФ для внутреннего применения, получаемая путем многократного наслаивания (дражирования) лекарственных и вспомогательных веществ на сахарные гранулы. Позволяет скрыть неприятный вкус и защитить вещество от разрушения.</p>
+  <p><strong>Правила выписывания:</strong> всегда сокращенно:</p>
+  <div class="recipe"><strong>Rp.:</strong> Dragee Riboflavini 0,02 N. 30<br><strong>D. S.</strong> По 1 драже 2 раза в день.</div>
+
+  <h3>2.4. Капсулы (Capsulae, род. п. мн. ч. — Capsularum)</h3>
+  <p>Дозированные порошкообразные, пастообразные или жидкие лекарственные вещества, заключенные в оболочку (желатиновую, крахмальную). Защищают слизистую желудка от раздражения и маскируют горький вкус.</p>
+  <p><strong>Правила выписывания:</strong> выписывают как дозированный порошок с добавлением <em>in capsulis</em> (или <em>in caps. gel.</em>):</p>
+  <div class="recipe"><strong>Rp.:</strong> Ampicillini trihydratis 0,015<br><strong>D. t. d. N. 20 in capsulis</strong><br><strong>S.</strong> По 1 капсуле 4 раза в день.</div>
+
+  <h3>2.5. Гранулы (Granula)</h3>
+  <p>Твердая недозированная ЛФ в виде однородных частиц (крупинок) круглой, цилиндрической или неправильной формы для внутреннего применения. Дозируются чайными ложками. Выписывают общей массой (например, 50,0 г).</p>
+</section>
+
+<section>
+  <h2>РАЗДЕЛ 3. ЖИДКИЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ И ЛФ ДЛЯ ИНЪЕКЦИЙ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 2)</h2>
+
+  <h3>3.1. Растворы (Solutiones, род. п. ед. ч. — Solutionis)</h3>
+  <p>Однородная прозрачная жидкая ЛФ, получаемая путем растворения твердого, жидкого или газообразного вещества в растворителе (вода очищенная — <em>Aqua purificata</em>, спирт этиловый — <em>Spiritus aethylicus</em>, жирные масла — <em>Oleum Persicorum</em>, <em>Vaselinum</em>).</p>
+  <ul>
+    <li><strong>Обозначение концентрации:</strong>
+      <ul>
+        <li>В процентах (например, 1% — означает 1,0 г вещества в 100 мл раствора).</li>
+        <li>В массо-объемном соотношении (например, 0,4 — 40 ml, что соответствует 1% раствору).</li>
+        <li>В отношениях (например, 1:1000 или 1:5000 для сильнодействующих антисептиков).</li>
+      </ul>
+    </li>
+    <li><strong>Правила выписывания:</strong>
+      <ul>
+        <li><em>Сокращенная пропись</em> (используется для официнальных и стандартных водных/спиртовых/масляных растворов):
+          <div class="recipe"><strong>Rp.:</strong> Sol. Acidi salicylici spirituosae 1% — 40 ml (если водный, слово aquosae не пишут)<br><strong>D. S.</strong> Обрабатывать пораженный участок утром и вечером.</div>
+        </li>
+        <li><em>Развернутая пропись</em> (используется, если нужно указать конкретный растворитель, например нестандартное масло или спирт определенной концентрации): указывается масса вещества и объем растворителя (ad 40 ml).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3.2. Суспензии, эмульсии, аэрозоли, микстуры</h3>
+  <ul>
+    <li><strong>Суспензии (Suspensiones):</strong> жидкая ЛФ, в которой твердое нерастворимое мелкоизмельченное вещество находится во взвешенном состоянии в жидкости (взвеси). <span class="warning" style="display:inline;padding:.2rem .5rem;">Перед употреблением всегда взбалтывать!</span></li>
+    <li><strong>Эмульсии (Emulsa):</strong> жидкая ЛФ, состоящая из двух несмешивающихся жидкостей (обычно мелкие капли масла в воде).</li>
+    <li><strong>Аэрозоли (Aerosola):</strong> ЛФ, представляющая собой растворы, эмульсии или суспензии, находящиеся под давлением газа-пропеллента в герметичном баллоне с клапанно-распылительной головкой.</li>
+    <li><strong>Микстуры (Mixturae):</strong> жидкая ЛФ, получаемая при растворении или смешивании в различных жидких основах двух и более твердых веществ или при смешивании нескольких жидкостей. Выписываются только развернутым способом, дозируются ложками (столовая — 15 мл, десертная — 10 мл, чайная — 5 мл).</li>
+  </ul>
+
+  <h3>3.3. Галеновы и новогаленовы препараты, настои и отвары</h3>
+  <ol>
+    <li><strong>Настои (Infusa) и отвары (Decocta):</strong> водные извлечения из лекарственного растительного сырья, готовящиеся в аптеке перед отпуском (срок годности 2–3 суток).
+      <ul>
+        <li>Настои готовят из мягких частей растений (листья, трава, цветки).</li>
+        <li>Отвары готовят из грубых частей растений (кора, корни, корневища).</li>
+        <li><em>Правило выписывания:</em> сокращенно с указанием массы сырья и общего объема:
+          <div class="recipe"><strong>Rp.:</strong> Inf. foliorum Salviae ex 15,0 — 200 ml<br><strong>D. S.</strong> Для полоскания горла 3 раза в день.</div>
+        </li>
+      </ul>
+    </li>
+    <li><strong>Настойки (Tincturae):</strong> прозрачные окрашенные спиртовые или водно-спиртовые извлечения из растительного сырья, получаемые на заводах без нагревания (официнальные, стойкие при хранении). Выписываются без указания концентрации, дозируются каплями:
+      <div class="recipe"><strong>Rp.:</strong> T-rae Belladonnae 15 ml<br><strong>D. S.</strong> По 10 капель 2 раза в день после еды.</div>
+    </li>
+    <li><strong>Экстракты (Extracta):</strong> концентрированные извлечения из растительного сырья. Бывают жидкие (fluida), густые (spissa) и сухие (sicca). Жидкие выписывают и дозируют как настойки:
+      <div class="recipe"><strong>Rp.:</strong> Extr. Eleutherococci fluidi 30 ml<br><strong>D. S.</strong> По 20 капель 2 раза в день до еды.</div>
+    </li>
+    <li><strong>Новогаленовы препараты:</strong> максимально очищенные от балластных веществ (белков, слизей, пигментов) водно-спиртовые извлечения из растительного сырья. Благодаря высокой очистке их можно применять не только внутрь, но и парентерально (инъекционно). Выписываются под торговым названием:
+      <div class="recipe"><strong>Rp.:</strong> Adonisidi 20 ml<br><strong>D. S.</strong> По 20 капель 2 раза в день.</div>
+    </li>
+  </ol>
+
+  <h3>3.4. Лекарственные формы для инъекций (Pro injectionibus)</h3>
+  <p>ЛФ, предназначенные для парентерального введения с нарушением целостности кожных покровов или слизистых оболочек (внутрикожно, подкожно, внутримышечно, внутривенно, субарахноидально и др.).</p>
+  <div class="warning">
+    <strong>Обязательные требования:</strong>
+    <ol>
+      <li><em>Стерильность</em> (полное отсутствие микроорганизмов и их спор).</li>
+      <li><em>Апирогенность</em> (отсутствие продуктов жизнедеятельности бактерий, вызывающих резкое повышение температуры тела — пирогенную реакцию).</li>
+      <li><em>Стабильность</em> (сохранение свойств при стерилизации и хранении).</li>
+      <li><em>Отсутствие механических примесей</em> (прозрачность для растворов).</li>
+      <li><em>Изотоничность</em> (осмотическое давление должно соответствовать давлению плазмы крови, особенно при введении больших объемов).</li>
+    </ol>
+  </div>
+  <p><strong>Правила выписывания:</strong></p>
+  <ul>
+    <li><em>В ампулах (раствор):</em> название препарата, концентрация, объем одной ампулы и их количество:
+      <div class="recipe"><strong>Rp.:</strong> Sol. Atropini sulfatis 0,1% — 1 ml<br><strong>D. t. d. N. 10 in ampullis</strong><br><strong>S.</strong> По 1 мл подкожно на ночь.</div>
+    </li>
+    <li><em>Во флаконах (сухой порошок/лиофилизат):</em> часто используется для антибиотиков, разрушающихся в воде при хранении:
+      <div class="recipe"><strong>Rp.:</strong> Kanamycini sulfatis 0,5<br><strong>D. t. d. N. 10</strong><br><strong>S.</strong> Содержимое флакона растворить в 3 мл воды для инъекций, вводить внутримышечно по 0,5 г 2 раза в день.</div>
+    </li>
+    <li><em>Стерильный раствор во флаконе (аптечного изготовления):</em> обязательно добавляется указание <strong>Sterilisetur!</strong> (Простерилизуй!):
+      <div class="recipe"><strong>Rp.:</strong> Sol. Procaini 0,25% — 200 ml<br><strong>Sterilisetur!</strong><br><strong>D. S.</strong> В процедурный кабинет терапевтического отделения.</div>
+    </li>
+  </ul>
+
+  <h2>РАЗДЕЛ 4. МЯГКИЕ ЛЕКАРСТВЕННЫЕ ФОРМЫ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 3)</h2>
+  <p>Мягкие ЛФ имеют вязкопластичную консистенцию и предназначены для нанесения на кожу, раны, слизистые оболочки или введения в полости тела.</p>
+
+  <h3>4.1. Мази (Unguenta, род. п. ед. ч. — Unguenti)</h3>
+  <p>Мягкая ЛФ, имеющая вязкую консистенцию, способная образовывать на поверхности кожи или слизистой сплошную пленку.</p>
+  <ul>
+    <li><strong>Состав мази:</strong> состоит из действующего (лекарственного) вещества и мазевой основы (constituens).</li>
+    <li><strong>Что служит основой для мазей:</strong>
+      <ul>
+        <li><em>Липофильные (жировые и углеводородные) основы:</em> вазелин (Vaselinum), ланолин (Lanolinum), очищенный свиной жир (Adeps suillus depuratus), парафин.</li>
+        <li><em>Гидрофильные основы:</em> полиэтиленоксиды (ПЭО), метилцеллюлоза, гели карбопола.</li>
+        <li><em>Дифильные (эмульсионные) основы:</em> смеси жиров, воды и эмульгаторов (например, консистентная эмульсия вода/вазелин).</li>
+      </ul>
+    </li>
+    <li><strong>Правила выписывания:</strong>
+      <ul>
+        <li><em>Официнальные и простые мази (сокращенно):</em> указывается концентрация и общая масса мази (от 10,0 до 100,0 г; для глазных мазей — 5,0–10,0 г на специальной основе — смеси 10 частей безводного ланолина и 90 частей вазелина):
+          <div class="recipe"><strong>Rp.:</strong> Ung. Gentamycini 0,1% — 15,0<br><strong>D. S.</strong> Наносить на пораженный участок 2 раза в день.</div>
+        </li>
+        <li><em>Магистральные/сложные мази (развернуто):</em> перечисляют компоненты и добавляют основу (Vaselini ad 40,0, затем M. f. ung.).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>4.2. Пасты (Pastae, род. п. ед. ч. — Pastae)</h3>
+  <p>Разновидность мазей, отличающаяся более плотной, тестообразной консистенцией.</p>
+  <div class="note">
+    <strong>Чем пасты отличаются от мазей:</strong>
+    <ol>
+      <li>Содержат высокое количество порошкообразных веществ (от 25% до 65%); в обычных мазях порошков менее 25%. Если порошка меньше 25%, в пропись добавляют индифферентные порошки (тальк, крахмал, белую глину, окись цинка) для загущения.</li>
+      <li>Обладают подсушивающим и адсорбирующим действием (впитывают экссудат), тогда как мази создают парниковый эффект и размягчают кожу.</li>
+      <li>Не расплавляются при температуре тела, а лишь размягчаются, поэтому дольше удерживаются на месте нанесения.</li>
+    </ol>
+  </div>
+  <p><strong>Правила выписывания:</strong></p>
+  <ul>
+    <li><em>Официнальная паста:</em>
+      <div class="recipe"><strong>Rp.:</strong> Pastae Zinci 30,0<br><strong>D. S.</strong> Наносить вокруг раны.</div>
+    </li>
+    <li><em>Развернутая пропись (когда действующего вещества меньше 25%):</em>
+      <div class="recipe"><strong>Rp.:</strong> Benzocaini 5,0<br>Talci<br>Amyli ana 10,0<br>Vaselini ad 50,0<br>M. f. pasta<br><strong>D. S.</strong> Наносить вокруг пораженного участка 2 раза в день.</div>
+    </li>
+  </ul>
+
+  <h3>4.3. Линименты (Linimenta, род. п. ед. ч. — Linimenti)</h3>
+  <p>Жидкие мази — мягкая ЛФ, представляющая собой густую жидкость или студнеобразную массу, плавящуюся при температуре тела. Предназначены для втирания в кожу или нанесения на повязки. В качестве основы чаще используют жидкие масла (подсолнечное, касторовое, вазелиновое).</p>
+  <p><strong>Правила выписывания:</strong> аналогично мазям:</p>
+  <div class="recipe"><strong>Rp.:</strong> Lin. Streptocidi 5% — 40,0<br><strong>D. S.</strong> Наносить на пораженный участок при перевязках.</div>
+
+  <h3>4.4. Суппозитории (Suppositoria, род. п. ед. ч. — Suppositorium, вин. п. ед. ч. — Suppositorium)</h3>
+  <p>Дозированная ЛФ, твердая при комнатной температуре и расплавляющаяся (или растворяющаяся) при температуре тела.</p>
+  <ul>
+    <li><strong>Виды суппозиториев:</strong>
+      <ol>
+        <li><em>Ректальные (свечи — Suppositoria rectalia):</em> имеют форму конуса или цилиндра с заостренным концом; масса от 1,1 до 4,0 г (в среднем 3,0 г). Применяются как для местного, так и для системного (резорбтивного) действия.</li>
+        <li><em>Вагинальные (шарики — Suppositoria vaginalia):</em> сферической, яйцевидной или плоской с закругленным концом формы (пессарии); масса от 1,5 до 6,0 г (в среднем 4,0 г). Применяются преимущественно для местного действия.</li>
+        <li><em>Палочки (Bacilli):</em> предназначены для введения в узкие каналы (мочеиспускательный канал, свищевые ходы, слуховой проход).</li>
+      </ol>
+    </li>
+    <li><strong>Что служит основой для суппозиториев:</strong>
+      <ul>
+        <li><em>Липофильные (плавящиеся):</em> масло какао (Oleum Cacao — классическая основа), сплавы гидрогенизированных жиров, витепсол, лазупол.</li>
+        <li><em>Гидрофильные (растворяющиеся в секретах слизистых):</em> желатино-глицериновые гели, полиэтиленоксиды (ПЭО).</li>
+      </ul>
+    </li>
+    <li><strong>Правила выписывания:</strong>
+      <ul>
+        <li><em>Официнальные суппозитории (сокращенно с предлогом cum в творительном падеже):</em>
+          <div class="recipe"><strong>Rp.:</strong> Supp. cum Ichthyolo 0,2 N. 10<br><strong>D. S.</strong> По 1 ректальному суппозиторию на ночь.</div>
+        </li>
+        <li><em>Магистральные суппозитории (развернуто):</em> указывают дозу вещества, основу (Ol. Cacao q. s. ut f. supp. rectale), затем D. t. d. N. 10.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>РАЗДЕЛ 5. СВОДНАЯ ХАРАКТЕРИСТИКА ЛЕКАРСТВЕННЫХ ФОРМ</h2>
+
+  <h3>1. ТВЁРДЫЕ ЛФ</h3>
+  <ul>
+    <li><strong>Форма выпуска:</strong> порошки, таблетки, драже, капсулы, гранулы, сборы.</li>
+    <li><strong>Достоинства:</strong> высокая точность дозирования (в таблетках, капсулах); удобство хранения, транспортировки и приема; длительный срок годности; возможность маскировки неприятного вкуса (оболочки).</li>
+    <li><strong>Недостатки:</strong> относительно медленное наступление эффекта (требуется время на распад и растворение); невозможность применения при рвоте, без сознания, при нарушении глотания; риск раздражения слизистой ЖКТ.</li>
+    <li><strong>Особенности применения:</strong> применяются преимущественно внутрь (запивать водой), реже наружно (присыпки) или сублингвально. Не разжевывать капсулы и таблетки в кишечнорастворимой оболочке.</li>
+  </ul>
+
+  <h3>2. МЯГКИЕ ЛФ</h3>
+  <ul>
+    <li><strong>Форма выпуска:</strong> мази, пасты, линименты, гели, кремы, суппозитории.</li>
+    <li><strong>Достоинства:</strong> обеспечивают длительное местное действие; суппозитории позволяют избежать разрушения ЛВ в печени (эффект первого прохождения) и желудке, пригодны при рвоте.</li>
+    <li><strong>Недостатки:</strong> неточность дозирования (кроме суппозиториев); маркость, неудобство нанесения (мази, линименты); требовательность к температурному режиму хранения (суппозитории плавятся).</li>
+    <li><strong>Особенности применения:</strong> наносятся на кожу, раны, слизистые оболочки или вводятся в естественные полости (прямая кишка, влагалище). Пасты не втирают, а накладывают; линименты втирают.</li>
+  </ul>
+
+  <h3>3. ЖИДКИЕ ЛФ</h3>
+  <ul>
+    <li><strong>Форма выпуска:</strong> растворы, капли, микстуры, настойки, отвары, настои, экстракты, суспензии, эмульсии.</li>
+    <li><strong>Достоинства:</strong> быстрое всасывание и быстрое развитие эффекта; отсутствие раздражающего действия за счет разведения; удобство применения в педиатрии и гериатрии.</li>
+    <li><strong>Недостатки:</strong> меньшая точность дозирования (ложками, каплями); громоздкость упаковки и риск разбивания тары; малый срок годности (особенно у водных настоев и отваров — 2–3 дня); ощущается неприятный вкус.</li>
+    <li><strong>Особенности применения:</strong> применяются внутрь, наружно (примочки, полоскания, промывания), ингаляционно, закапываются в глаза, нос, уши. Суспензии и эмульсии требуют взбалтывания перед приемом.</li>
+  </ul>
+
+  <h3>4. ЛФ ДЛЯ ИНЪЕКЦИЙ</h3>
+  <ul>
+    <li><strong>Форма выпуска:</strong> ампулы, флаконы (стерильные растворы и порошки/лиофилизаты), шприц-тюбики.</li>
+    <li><strong>Достоинства:</strong> максимально быстрое развитие эффекта (особенно при в/в введении); 100% биодоступность; высокая точность дозирования; незаменимы в неотложной помощи и при бессознательном состоянии пациента.</li>
+    <li><strong>Недостатки:</strong> необходимость соблюдения строгой стерильности и асептики; требует участия обученного медперсонала; болезненность; риск инфицирования, эмболии, повреждения сосудов/нервов; невозможность быстро удалить препарат при передозировке.</li>
+    <li><strong>Особенности применения:</strong> вводятся парентерально (в/к, п/к, в/м, в/в, в/а, субарахноидально и др.). Порошки во флаконах предварительно разводят стерильным растворителем (вода для инъекций, 0,9% NaCl, новокаин).</li>
+  </ul>
+
+  <h2>РАЗДЕЛ 6. СПРАВОЧНИК РАСЧЕТНЫХ ВЕЛИЧИН ДЛЯ РЕЦЕПТОВ</h2>
+  <p><strong>Перевод единиц массы:</strong></p>
+  <ul>
+    <li>5 граммов (г) = 5,0</li>
+    <li>500 миллиграммов (мг) = 0,5</li>
+    <li>50 миллиграммов (мг) = 0,05</li>
+    <li>5 миллиграммов (мг) = 0,005</li>
+    <li>0,5 миллиграмма (мг) = 0,0005</li>
+  </ul>
+  <p><strong>Алгоритм расчета дозы вещества в растворе:</strong><br>
+  Процентная концентрация (X%) означает, что в 100 мл раствора содержится X граммов чистого лекарственного вещества.</p>
+  <ol>
+    <li>1 мл 0,1% раствора атропина сульфата: в 100 мл — 0,1 г; в 1 мл — 0,1 / 100 = 0,001 г (1 мг).</li>
+    <li>1 мл 3% раствора тиамина бромида: в 100 мл — 3,0 г; в 1 мл — 3,0 / 100 = 0,03 г (30 мг).</li>
+    <li>10 мл 2,4% раствора эуфиллина: в 100 мл — 2,4 г; в 10 мл — (2,4 * 10) / 100 = 0,24 г (240 мг).</li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- ИНТЕРАКТИВ: ЗАПОЛНЕНИЕ РЕЦЕПТА -->
+<!-- ============================================================ -->
+<section id="recipe-sim" class="interactive">
+  <h3>📝 Интерактивный бланк рецепта</h3>
+  <p style="text-align:center;margin-bottom:1.5rem;">Заполни поля — и получи готовый рецепт, оформленный по всем правилам рецептуры</p>
+  <div class="form-grid">
+    <div class="form-group"><label>ЛПУ (Inscriptio)</label><input type="text" id="r-lpu" placeholder="ГКБ №1, г. Москва"></div>
+    <div class="form-group"><label>Дата (Datum)</label><input type="date" id="r-date"></div>
+    <div class="form-group"><label>Пациент (Nomen aegroti)</label><input type="text" id="r-patient" placeholder="Иванов И.И."></div>
+    <div class="form-group"><label>Возраст</label><input type="text" id="r-age" placeholder="45 лет"></div>
+    <div class="form-group"><label>Врач (Nomen medici)</label><input type="text" id="r-doctor" placeholder="Петров П.П."></div>
+    <div class="form-group"><label>Вещество (лат., род. п.)</label><input type="text" id="r-substance" placeholder="Acidi acetylsalicylici"></div>
+    <div class="form-group"><label>Доза (г)</label><input type="number" step="0.001" id="r-dose" placeholder="0.5"></div>
+    <div class="form-group"><label>Кол-во доз (N.)</label><input type="number" id="r-qty" placeholder="20"></div>
+    <div class="form-group"><label>Лекарственная форма</label>
+      <select id="r-form">
+        <option value="in tabulettis">Таблетки</option>
+        <option value="in capsulis">Капсулы</option>
+        <option value="in pulveribus">Порошки разделённые</option>
+        <option value="in ampullis">Ампулы</option>
+        <option value="unguentum">Мазь</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Signatura (способ применения)</label><textarea id="r-sign" rows="2" placeholder="По 1 таблетке 3 раза в день после еды"></textarea></div>
+  </div>
+  <div style="text-align:center;">
+    <button onclick="genRecipe()">✒️ Сгенерировать рецепт</button>
+    <button class="secondary" onclick="clearRecipe()">🗑 Очистить</button>
+  </div>
+  <div id="recipe-output"></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ II. ОБЩАЯ ФАРМАКОЛОГИЯ (ЗАНЯТИЕ № 4) -->
+<!-- ============================================================ -->
+<section>
+  <div class="part-title">ЧАСТЬ II · ОБЩАЯ ФАРМАКОЛОГИЯ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 4)</div>
+
+  <h2>РАЗДЕЛ 1. ФАРМАКОКИНЕТИКА (ПУТИ ВВЕДЕНИЯ И СУДЬБА ЛЕКАРСТВА В ОРГАНИЗМЕ)</h2>
+  <p><strong>Фармакокинетика</strong> — раздел фармакологии, изучающий поступление, всасывание, распределение, биотрансформацию (метаболизм) и выведение лекарственных веществ (ЛВ) из организма (принцип «что организм делает с лекарством»).</p>
+
+  <h3>1.1. Пути введения лекарственных веществ</h3>
+  <p>Все пути введения делятся на две большие группы: <strong>энтеральные</strong> (через желудочно-кишечный тракт) и <strong>парентеральные</strong> (минуя ЖКТ).</p>
+
+  <h4>А. Энтеральные пути введения</h4>
+  <ol>
+    <li><strong>Пероральный (per os — через рот):</strong> самый частый, естественный и безопасный путь.
+      <ul>
+        <li><em>Используемые ЛФ:</em> твердые (таблетки, драже, капсулы, порошки, гранулы) и жидкие (растворы, капли, микстуры, настойки, настои, отвары, суспензии, эмульсии).</li>
+        <li><em>Особенности:</em> эффект развивается медленно (через 30–60 минут). Всасывание идет в тонком кишечнике, откуда через воротную вену ЛВ попадает в печень, где часть вещества разрушается (эффект первого прохождения). Не подходит при рвоте, бессознательном состоянии и поражениях ЖКТ.</li>
+      </ul>
+    </li>
+    <li><strong>Сублингвальный (sub linguam — под язык) и трансбуккальный (за щеку):</strong>
+      <ul>
+        <li><em>Используемые ЛФ:</em> твердые (таблетки для рассасывания, капсулы) и жидкие (капли, спреи — например, раствор нитроглицерина).</li>
+        <li><em>Особенности:</em> слизистая оболочка рта богато снабжена сосудами. ЛВ всасывается сразу в системный кровоток, минуя печень и агрессивную среду желудка. Эффект наступает очень быстро (через 1–3 минуты), как при внутривенном введении.</li>
+      </ul>
+    </li>
+    <li><strong>Ректальный (per rectum — через прямую кишку):</strong>
+      <ul>
+        <li><em>Используемые ЛФ:</em> мягкие (ректальные суппозитории) и жидкие (лекарственные клизмы объемом 50–100 мл).</li>
+        <li><em>Особенности:</em> около 50% дозы всасывается по нижним геморроидальным венам, минуя печень. Применяется при рвоте, нарушении глотания, в педиатрии. Действие наступает через 10–15 минут.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h4>Б. Парентеральные пути введения</h4>
+  <ol>
+    <li><strong>Инъекционные пути (с нарушением целостности кожных покровов):</strong>
+      <ul>
+        <li><em>Используемые ЛФ:</em> стерильные жидкие (водные и масляные растворы, суспензии) и твердые (лиофилизированные порошки во флаконах для разведения).</li>
+        <li><em>Подкожный (п/к):</em> всасывание через 10–15 мин; вводят только водные растворы (масляные и гипертонические вызывают некроз).</li>
+        <li><em>Внутримышечный (в/м):</em> эффект через 10–15 мин; можно вводить водные, масляные растворы и суспензии (создание «депо» препарата).</li>
+        <li><em>Внутривенный (в/в):</em> эффект наступает мгновенно (1–3 мин), биодоступность 100%. <strong>Категорически запрещено вводить масляные растворы и суспензии (риск жировой или механической эмболии сосудов!)</strong></li>
+      </ul>
+    </li>
+    <li><strong>Ингаляционный путь (вдыхание):</strong>
+      <ul>
+        <li><em>Используемые ЛФ:</em> газообразные вещества, летучие жидкости (средства для наркоза), аэрозоли (растворы, суспензии), мелкодисперсные твердые порошки (ингаляторы-спинхалеры).</li>
+        <li><em>Особенности:</em> огромная площадь всасывания легочных альвеол обеспечивает быстрое наступление как местного (бронхолитики), так и резорбтивного эффекта.</li>
+      </ul>
+    </li>
+    <li><strong>Наружный и местный пути:</strong> нанесение на кожу и слизистые (глазные, ушные, назальные жидкие капли, мягкие мази, пасты, линименты, твердые присыпки).</li>
+  </ol>
+
+  <!-- ИНТЕРАКТИВНАЯ СХЕМА ПУТЕЙ ВВЕДЕНИЯ -->
+  <div id="pharma-diagram" class="interactive" style="margin-top:2rem;">
+    <h3>🔄 Интерактивная схема: путь лекарства в организм</h3>
+    <p style="text-align:center;">Нажми на карточку — узнаешь подробности о пути введения</p>
+    <div class="diagram">
+      <div class="diagram-card" data-path="peroral"><div class="icon">👄</div><h4>Перорально</h4><p>Через рот</p></div>
+      <div class="diagram-card" data-path="sublingual"><div class="icon">👅</div><h4>Сублингвально</h4><p>Под язык</p></div>
+      <div class="diagram-card" data-path="rectal"><div class="icon">💊</div><h4>Ректально</h4><p>Через прямую кишку</p></div>
+      <div class="diagram-card" data-path="subcut"><div class="icon">📍</div><h4>Подкожно</h4><p>п/к</p></div>
+      <div class="diagram-card" data-path="intramus"><div class="icon">💪</div><h4>Внутримышечно</h4><p>в/м</p></div>
+      <div class="diagram-card" data-path="intraven"><div class="icon">🩸</div><h4>Внутривенно</h4><p>в/в</p></div>
+      <div class="diagram-card" data-path="inhal"><div class="icon">🌬️</div><h4>Ингаляционно</h4><p>Вдыхание</p></div>
+      <div class="diagram-card" data-path="local"><div class="icon">🧴</div><h4>Местно/наружно</h4><p>На кожу и слизистые</p></div>
+    </div>
+    <div id="path-detail"></div>
+  </div>
+
+  <h2>РАЗДЕЛ 2. ФАРМАКОДИНАМИКА (МЕХАНИЗМЫ И ВИДЫ ДЕЙСТВИЯ ЛС)</h2>
+  <p><strong>Фармакодинамика</strong> изучает локализацию, механизм действия и фармакологические эффекты лекарств (принцип «что лекарство делает с организмом»).</p>
+
+  <h3>2.1. Виды действия лекарственных веществ</h3>
+  <div class="acc-item"><div class="acc-head">Местное действие</div><div class="acc-body"><p>Развивается непосредственно в месте нанесения препарата (например, анестезин на коже, вяжущие средства на слизистой).</p></div></div>
+  <div class="acc-item"><div class="acc-head">Резорбтивное (общее) действие</div><div class="acc-body"><p>Развивается после всасывания ЛВ в кровь и распределения по тканям организма.</p></div></div>
+  <div class="acc-item"><div class="acc-head">Рефлекторное действие</div><div class="acc-body"><p>Возникает вследствие раздражения чувствительных рецепторов кожи или слизистых с последующим изменением функции внутренних органов по рефлекторной дуге (например, вдыхание паров раствора аммиака возбуждает дыхательный центр).</p></div></div>
+  <div class="acc-item"><div class="acc-head">Главное и побочное действие</div><div class="acc-body"><p>Главное — это терапевтический эффект, ради которого назначают препарат; побочное — нежелательные эффекты, возникающие при приеме препарата в терапевтических дозах.</p></div></div>
+  <div class="acc-item"><div class="acc-head">Прямое и косвенное (опосредованное) действие</div><div class="acc-body"><p>Прямое возникает при непосредственном контакте ЛВ с органом-мишенью; косвенное — как следствие изменения функции другого органа (например, сердечные гликозиды усиливают работу сердца → улучшается кровоток в почках → усиливается мочеотделение).</p></div></div>
+
+  <h3>2.2. Дозирование и широта терапевтического действия</h3>
+  <ul>
+    <li><strong>Пороговая (минимальная действующая) доза</strong> — наименьшее количество ЛВ, вызывающее начальный биологический эффект.</li>
+    <li><strong>Средняя терапевтическая доза</strong> — доза, вызывающая оптимальный лечебный эффект у большинства пациентов.</li>
+    <li><strong>Высшая разовая / суточная доза</strong> — максимально допустимое количество препарата, не вызывающее токсического эффекта.</li>
+    <li><strong>Минимальная токсическая доза</strong> — доза, вызывающая первые признаки отравления.</li>
+    <li><strong>Широта терапевтического действия (ШТД)</strong> — диапазон доз от минимальной терапевтической (пороговой) до минимальной токсической. Чем больше ШТД, тем безопаснее препарат.</li>
+  </ul>
+
+  <h3>2.3. Явления при повторном применении лекарств</h3>
+  <ol>
+    <li><strong>Кумуляция</strong> — накопление препарата или его эффектов при повторных введениях:
+      <ul>
+        <li><em>Материальная кумуляция:</em> накопление самого ЛВ в организме из-за медленного выведения (сердечные гликозиды, бромиды) — риск отравления.</li>
+        <li><em>Функциональная кумуляция:</em> накопление не самого вещества, а вызываемого им эффекта (например, алкоголь при хроническом употреблении вызывает прогрессирующее поражение ЦНС).</li>
+      </ul>
+    </li>
+    <li><strong>Привыкание (толерантность)</strong> — снижение чувствительности организма к ЛВ при повторном введении, из-за чего для получения прежнего эффекта приходится повышать дозу. Быстро развивающееся привыкание (в течение часов/суток) называется <em>тахифилаксией</em> (например, к эфедрину, нафтизину).</li>
+    <li><strong>Сенсибилизация</strong> — повышение чувствительности организма к повторному введению препарата, лежащее в основе аллергических реакций (не зависит от дозы).</li>
+    <li><strong>Лекарственная зависимость</strong> — непреодолимое стремление к постоянному приему ЛВ:
+      <ul>
+        <li><em>Психическая зависимость:</em> эмоциональный дискомфорт при отмене препарата.</li>
+        <li><em>Физическая зависимость:</em> тяжелое соматическое и психическое состояние при отмене ЛВ — абстинентный синдром (ломка).</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>2.4. Комбинированное действие и виды токсичности</h3>
+  <ul>
+    <li><strong>Синергизм</strong> — однонаправленное действие двух препаратов, усиливающее конечный эффект:
+      <ul>
+        <li><em>Суммация (аддитивное действие):</em> общий эффект равен сумме эффектов каждого компонента (1 + 1 = 2).</li>
+        <li><em>Потенцирование:</em> общий эффект значительно превышает сумму эффектов каждого препарата в отдельности (1 + 1 = 5).</li>
+      </ul>
+    </li>
+    <li><strong>Антагонизм</strong> — уменьшение или полное устранение эффекта одного лекарственного вещества другим (используется при лечении отравлений антидотами).</li>
+    <li><strong>Специфические виды токсичности при беременности:</strong>
+      <ul>
+        <li><em>Эмбриотоксическое действие:</em> гибель эмбриона в первые 3 недели беременности.</li>
+        <li><em>Тератогенное действие:</em> нарушение закладки органов плода (с 3-й по 12-ю неделю), ведущее к врожденным уродствам.</li>
+        <li><em>Фетотоксическое действие:</em> поражение сформировавшегося плода во II–III триместрах.</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ III. АФФЕРЕНТНЫЕ (ЧУВСТВИТЕЛЬНЫЕ) НЕРВЫ (ЗАНЯТИЕ № 5) -->
+<!-- ============================================================ -->
+<section>
+  <div class="part-title">ЧАСТЬ III · СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ АФФЕРЕНТНЫХ (ЧУВСТВИТЕЛЬНЫХ) НЕРВОВ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 5)</div>
+  <p>Препараты этой группы делятся на два типа: угнетающие чувствительные окончания (местные анестетики, вяжущие, обволакивающие, адсорбирующие) и стимулирующие их (раздражающие).</p>
+
+  <h2>РАЗДЕЛ 1. МЕСТНОАНЕСТЕЗИРУЮЩИЕ СРЕДСТВА (МЕСТНЫЕ АНЕСТЕТИКИ)</h2>
+  <p>Обратимо блокируют потенциалзависимые натриевые каналы мембран чувствительных нейронов, препятствуя возникновению и проведению болевых импульсов.</p>
+
+  <h3>1.1. Виды местной анестезии</h3>
+  <ol>
+    <li><strong>Поверхностная (терминальная):</strong> нанесение анестетика на кожу или слизистые (глаз, носа, рта) — блокируются только конечные рецепторы.</li>
+    <li><strong>Инфильтрационная:</strong> послойное пропитывание тканей раствором анестетика с помощью шприца.</li>
+    <li><strong>Проводниковая (регионарная):</strong> введение раствора по ходу нервного ствола или сплетения (обезболивается вся зона иннервации).</li>
+    <li><strong>Спинномозговая и эпидуральная:</strong> введение анестетика в субарахноидальное или эпидуральное пространство спинного мозга (блокируется нижняя половина тела).</li>
+  </ol>
+
+  <h3>1.2. Характеристика основных препаратов</h3>
+  <ul>
+    <li><strong>Бензокаин (Анестезин — Benzocainum):</strong> твердое кристаллическое вещество, плохо растворимое в воде, но растворимое в жирах и спирте. Из-за нерастворимости в воде не применяется для инъекций, используется только для поверхностной анестезии в виде мягких ЛФ (мазей, паст, суппозиториев) и твердых присыпок, таблеток при болях в желудке.</li>
+    <li><strong>Тетракаин (Дикаин — Tetracainum):</strong> очень сильный и высокотоксичный (в 10 раз токсичнее новокаина) анестетик. Из-за высокой токсичности при попадании в кровь применяется только для поверхностной анестезии в офтальмологии (0,5–1% жидкие глазные капли) и ЛОР-практике (с большой осторожностью).</li>
+    <li><strong>Прокаин (Новокаин — Procainum):</strong> классический анестетик умеренной активности и низкой токсичности, действует недолго (30–60 мин). Применяется для инфильтрационной и проводниковой анестезии (для поверхностной почти не пригоден, так как плохо проникает через слизистые). Побочные эффекты: аллергические реакции, снижение артериального давления (коллапс), головокружение.</li>
+    <li><strong>Лидокаин (Lidocainum) и Тримекаин (Trimecainum):</strong> превосходят новокаин по силе и длительности действия (до 2–3 часов). Лидокаин является универсальным анестетиком — подходит для всех видов анестезии (поверхностной в виде спреев/гелей, инфильтрационной, проводниковой, спинномозговой), а также обладает выраженным противоаритмическим действием. При аллергии на новокаин (эфирная группа) его заменяют на лидокаин или тримекаин (амидная группа — нет перекрестной аллергии).</li>
+  </ul>
+
+  <div class="note">
+    <strong>❓ Зачем к растворам анестетиков добавляют сосудосуживающие средства (адреналин, эфедрин)?</strong>
+    <ol>
+      <li>Сужение сосудов замедляет всасывание анестетика в системный кровоток, что уменьшает его общую токсичность.</li>
+      <li>Анестетик дольше задерживается в тканях, что удлиняет и усиливает местную анестезию.</li>
+      <li>Уменьшается кровоточивость в операционной ране.</li>
+    </ol>
+  </div>
+
+  <h2>РАЗДЕЛ 2. ВЯЖУЩИЕ, ОБВОЛАКИВАЮЩИЕ, АДСОРБИРУЮЩИЕ И РАЗДРАЖАЮЩИЕ СРЕДСТВА</h2>
+  <ol>
+    <li><strong>Вяжущие средства:</strong> при нанесении на воспаленную слизистую вызывают поверхностную коагуляцию (свертывание) белков. Образующаяся плотная белковая пленка защищает чувствительные нервные окончания от раздражения, сужает сосуды и уменьшает воспаление.
+      <ul>
+        <li><em>Органические:</em> Танин (Tanninum) — порошок и растворы, кора дуба (Cortex Quercus) — жидкий отвар для полоскания.</li>
+        <li><em>Неорганические:</em> Висмута нитрат основной (Bismuthi subnitras) — твердый порошок и таблетки (применяют при язвенной болезни желудка, энтеритах, стоматитах, ожогах, кровоточивости десен).</li>
+      </ul>
+    </li>
+    <li><strong>Обволакивающие средства:</strong> индифферентные вещества, образующие в воде коллоидные растворы, которые покрывают слизистую защитной коллоидной пленкой, механически защищая рецепторы.
+      <ul>
+        <li><em>Примеры:</em> слизь из крахмала (Mucilago Amyli), отвар семян льна. Часто добавляют к раздражающим веществам при введении в прямую кишку или внутрь для защиты слизистой.</li>
+      </ul>
+    </li>
+    <li><strong>Адсорбирующие средства:</strong> тонкоизмельченные нерастворимые порошки с огромной площадью поверхности, способные поглощать (адсорбировать) на своей поверхности газы, токсины и бактерии, препятствуя их всасыванию.
+      <ul>
+        <li><em>Примеры:</em> Уголь активированный (Carbo activatus) — черный порошок и таблетки, Смекта (диосмектит), тальк.</li>
+        <li><em>Показания:</em> пищевые и лекарственные отравления (алкалоидами, солями тяжелых металлов), метеоризм (вздутие живота), диарея.</li>
+      </ul>
+    </li>
+    <li><strong>Раздражающие средства:</strong> избирательно стимулируют чувствительные нервные окончания кожи и слизистых.
+      <ul>
+        <li><em>Механизмы терапевтического действия:</em>
+          <ul>
+            <li><strong>Отвлекающий эффект:</strong> поток импульсов от кожи в ЦНС тормозит (по закону доминанты) болевые импульсы, идущие от больного внутреннего органа или сустава — болевые ощущения уменьшаются.</li>
+            <li><strong>Трофический эффект:</strong> рефлекторное расширение сосудов улучшает кровоснабжение и питание пораженного органа.</li>
+            <li><strong>Рефлекторное возбуждение центров продолговатого мозга</strong> (дыхательного и сосудодвигательного).</li>
+          </ul>
+        </li>
+        <li><em>Примеры:</em>
+          <ul>
+            <li><strong>Раствор аммиака</strong> (нашатырный спирт — Solutio Ammonii caustici): жидкий прозрачный раствор с резким запахом; вдыхание паров рефлекторно возбуждает дыхательный центр при обмороке; слабый раствор в хирургии используют для обработки рук.</li>
+            <li><strong>Ментол (Mentholum):</strong> избирательно возбуждает холодовые рецепторы (ощущение холода, легкого жжения и обезболивания). Входит в состав мазей, спиртовых растворов («Меновазин»), назальных капель («Эвкасепт»), капель Зеленина, таблеток «Валидол», «Пектусин».</li>
+            <li><strong>Горчичники (Charta Sinapis)</strong> и <strong>мазь скипидарная (Unguentum Terebinthinae):</strong> применяются при бронхитах, миозитах, невралгиях, радикулитах.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ IV. ХОЛИНЕРГИЧЕСКИЕ СИНАПСЫ (ЗАНЯТИЕ № 6) -->
+<!-- ============================================================ -->
+<section>
+  <div class="part-title">ЧАСТЬ IV · СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ ХОЛИНЕРГИЧЕСКИХ СИНАПСОВ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 6)</div>
+  <p>Медиатором в этих синапсах является <strong>ацетилхолин</strong>, который разрушается ферментом <strong>ацетилхолинэстеразой (АХЭ)</strong>.</p>
+
+  <h2>РАЗДЕЛ 1. ЛОКАЛИЗАЦИЯ ХОЛИНОРЕЦЕПТОРОВ</h2>
+  <ul>
+    <li><strong>М-холинорецепторы (мускариночувствительные):</strong> расположены в клетках исполнительных органов (эффекторов) в окончаниях парасимпатических нервов — круговая мышца радужки глаза, ресничная мышца, сердце (снижение ЧСС), бронхи (сужение), железы (усиление секреции слюнных, бронхиальных, желудочных, потовых желез), гладкая мускулатура ЖКТ, желчного и мочевого пузырей (повышение тонуса).</li>
+    <li><strong>Н-холинорецепторы (никотиночувствительные):</strong> расположены в вегетативных ганглиях (симпатических и парасимпатических), мозговом слое надпочечников (выброс адреналина), синокаротидной зоне (рефлекторная стимуляция дыхания), скелетных мышцах (нервно-мышечные синапсы) и в ЦНС.</li>
+  </ul>
+
+  <h2>РАЗДЕЛ 2. ХОЛИНОМИМЕТИКИ И АНТИХОЛИНЭСТЕРАЗНЫЕ СРЕДСТВА</h2>
+
+  <h3>2.1. М-холиномиметики</h3>
+  <p>Прямо стимулируют М-холинорецепторы, воспроизводя эффекты парасимпатической нервной системы.</p>
+  <ul>
+    <li><strong>Пилокарпина гидрохлорид (Pilocarpini hydrochloridum)</strong> и <strong>Ацеклидин (Aceclidinum)</strong>.</li>
+    <li><strong>Механизм действия при глаукоме:</strong> вызывают сокращение круговой мышцы радужки (миоз — сужение зрачка) и ресничной мышцы (спазм аккомодации — установка глаза на ближнее видение). При сужении зрачка радужка натягивается, открываются углы передней камеры глаза и фонтановы пространства — улучшается отток внутриглазной жидкости и снижается внутриглазное давление. Применяют в виде жидких глазных капель (1–2%) и глазных мазей.</li>
+  </ul>
+
+  <h3>2.2. Н-холиномиметики</h3>
+  <ul>
+    <li><strong>Цититон (Cytitonum — жидкий раствор в ампулах)</strong> и <strong>Лобелина гидрохлорид (Lobelini hydrochloridum)</strong>.</li>
+    <li><strong>Применение:</strong> стимулируют Н-холинорецепторы каротидных клубочков → рефлекторное возбуждение дыхательного центра (применяют при отравлении угарным газом, асфиксии новорожденных). Также цитизин и лобелин входят в состав твердых таблеток («Табекс») и пластырей для борьбы с курением (замещают никотин).</li>
+  </ul>
+
+  <h3>2.3. Антихолинэстеразные средства (М,Н-холиномиметики непрямого действия)</h3>
+  <p>Блокируют фермент ацетилхолинэстеразу, в результате чего собственный ацетилхолин не разрушается, накапливается в синапсах и длительно стимулирует как М-, так и Н-холинорецепторы.</p>
+  <ul>
+    <li><strong>Обратимого действия:</strong> Прозерин (Proserinum), Галантамин (Galanthaminum), Калимин (пиридостигмин).
+      <ul>
+        <li><em>Эффекты и применение:</em> облегчают нервно-мышечную передачу (применяют при миастении, парезах, параличах, остаточных явлениях полиомиелита), повышают тонус гладкой мускулатуры (применяют при атонии кишечника и мочевого пузыря), являются антагонистами миорелаксантов антидеполяризующего действия (тубокурарина) и атропина, реже используются при глаукоме.</li>
+      </ul>
+    </li>
+    <li><strong>Необратимого действия:</strong> фосфорорганические соединения — ФОС (армин, а также боевые ОВ и инсектициды — дихлофос, карбофос). Вызывают тяжелейшие отравления.</li>
+  </ul>
+
+  <h2>РАЗДЕЛ 3. ХОЛИНОБЛОКАТОРЫ (ХОЛИНОЛИТИКИ)</h2>
+
+  <h3>3.1. М-холиноблокаторы (группа атропина)</h3>
+  <p>Блокируют М-холинорецепторы, устраняя влияние парасимпатической нервной системы.</p>
+  <ul>
+    <li><strong>Препараты:</strong> Атропина сульфат (Atropini sulfas), Скополамин (Scopolaminum), Платифиллина гидротартрат (Platyphyllini hydrotartras), Ипратропия бромид (ингаляционный бронхолитик).</li>
+    <li><strong>Эффекты атропина:</strong>
+      <ol>
+        <li><em>Глаз:</em> расширение зрачка (мидриаз), повышение внутриглазного давления (противопоказан при глаукоме!), паралич аккомодации (установка глаза на дальнее видение).</li>
+        <li><em>Сердце:</em> устраняет тормозящее влияние блуждающего нерва → возникает тахикардия (учащение ЧСС) и облегчается предсердно-желудочковая проводимость.</li>
+        <li><em>Гладкие мышцы:</em> расслабляет мышцы бронхов, ЖКТ, желчных и мочевыводящих путей (спазмолитическое действие).</li>
+        <li><em>Железы:</em> резко снижает секрецию слюнных, бронхиальных, желудочных и потовых желез (сухость во рту, сухая горячая кожа).</li>
+      </ol>
+    </li>
+    <li><strong>Показания к применению:</strong> исследование глазного дна и подбор очков, кишечная, печеночная и почечная колики, язвенная болезнь желудка и 12-перстной кишки, острый панкреатит, премедикация перед наркозом (предупреждение остановки сердца от блуждающего нерва и гиперсаливации), бронхиальная астма, отравление М-холиномиметиками и ФОС.</li>
+    <li><strong>Картина отравления атропином и помощь:</strong> резкое расширение зрачков, сухость во рту и глотке (затруднение глотания и речи), сухая, горячая, покрасневшая кожа, высокая температура тела, сильная тахикардия, двигательное и психическое возбуждение («атропиновый психоз» — бред, галлюцинации), затем угнетение ЦНС. <em>Помощь:</em> промывание желудка с активированным углем и танином, введение антихолинэстеразных средств (прозерин, галантамин), физическое охлаждение тела, при возбуждении — диазепам (сибазон).</li>
+  </ul>
+
+  <h3>3.2. Н-холиноблокаторы</h3>
+  <ol>
+    <li><strong>Ганглиоблокаторы:</strong> Бензогексоний (Benzohexonium), Пентамин. Блокируют Н-холинорецепторы вегетативных ганглиев, вызывая резкое расширение сосудов и снижение артериального давления (применяют при гипертонических кризах и для управляемой гипотонии во время операций).</li>
+    <li><strong>Миорелаксанты (курареподобные средства):</strong> блокируют Н-холинорецепторы скелетных мышц, вызывая их полное расслабление. Применяются в хирургии для интубации трахеи и расслабления мышц при операциях (только при наличии аппарата ИВЛ!).
+      <ul>
+        <li><em>Антидеполяризующие (конкурентные):</em> Тубокурарина хлорид (антагонист — прозерин).</li>
+        <li><em>Деполяризующие:</em> Дитилин (суксаметоний) — действует коротко (5–10 мин), разрушается псевдохолинэстеразой плазмы (прозерин усиливает его действие!).</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- ЧАСТЬ V. АДРЕНЕРГИЧЕСКИЕ СИНАПСЫ (ЗАНЯТИЕ № 7) -->
+<!-- ============================================================ -->
+<section>
+  <div class="part-title">ЧАСТЬ V · СРЕДСТВА, ДЕЙСТВУЮЩИЕ В ОБЛАСТИ АДРЕНЕРГИЧЕСКИХ СИНАПСОВ (ПРАКТИЧЕСКОЕ ЗАНЯТИЕ № 7)</div>
+  <p>Медиаторами в этих синапсах являются <strong>норадреналин</strong> и <strong>адреналин</strong>.</p>
+
+  <h2>РАЗДЕЛ 1. ЛОКАЛИЗАЦИЯ АДРЕНОРЕЦЕПТОРОВ</h2>
+  <ul>
+    <li><strong>альфа1-адренорецепторы:</strong> гладкие мышцы кровеносных сосудов кожи, слизистых, внутренних органов (при возбуждении — сужение сосудов и повышение АД), радиальная мышца радужки глаза (расширение зрачка).</li>
+    <li><strong>альфа2-адренорецепторы:</strong> пресинаптические мембраны нейронов (тормозят выброс норадреналина) и ЦНС (сосудодвигательный центр — торможение снижает АД).</li>
+    <li><strong>бета1-адренорецепторы:</strong> сердце (увеличение силы и частоты сердечных сокращений, ускорение проводимости, повышение потребности миокарда в кислороде), почки (усиление секреции ренина).</li>
+    <li><strong>бета2-адренорецепторы:</strong> гладкие мышцы бронхов (расширение бронхов), матки (расслабление миометрия), сосудов скелетных мышц и сердца (расширение), печень (гликогенолиз — повышение уровня глюкозы в крови).</li>
+  </ul>
+
+  <h2>РАЗДЕЛ 2. АДРЕНОМИМЕТИКИ И СИМПАТОМИМЕТИКИ</h2>
+
+  <h3>2.1. альфа-адреномиметики</h3>
+  <ul>
+    <li><strong>Мезатон (фенилэфрин — Mesatonum):</strong> избирательный альфа1-адреномиметик. Сужает сосуды, повышает артериальное давление, действует более длительно, чем адреналин, но не стимулирует сердце (напротив, рефлекторно вызывает брадикардию). Применяется при гипотонии, коллапсе, в виде глазных капель для расширения зрачка без паралича аккомодации, в каплях в нос при рините.</li>
+    <li><strong>Нафазолин (Нафтизин — Naphazolinum):</strong> альфа2-адреномиметик для местного применения. При закапывании в нос сужает сосуды слизистой, уменьшает отек и экссудацию. Применяется при остром рините (насморке), гайморите. При длительном применении вызывает тахифилаксию и медикаментозный ринит.</li>
+  </ul>
+
+  <h3>2.2. бета-адреномиметики</h3>
+  <ul>
+    <li><strong>Изадрин (изопреналин — Isadrinum):</strong> неселективный бета1, бета2-адреномиметик. Расширяет бронхи (бета2), но одновременно сильно стимулирует сердце (бета1 — вызывает тахикардию и аритмии).</li>
+    <li><strong>Сальбутамол (Salbutamolum) и Фенотерол (Беротек):</strong> селективные бета2-адреномиметики. Избирательно расслабляют гладкую мускулатуру бронхов, практически не влияя на сердце в терапевтических дозах. Применяются в виде дозированных аэрозолей и растворов для небулайзеров для купирования приступов бронхиальной астмы.</li>
+  </ul>
+
+  <h3>2.3. альфа, бета-адреномиметики (прямого действия)</h3>
+  <ul>
+    <li><strong>Эпинефрин (Адреналина гидрохлорид — Epinephrinum):</strong> стимулирует все виды адренорецепторов (альфа1, альфа2, бета1, бета2).
+      <ul>
+        <li><em>Эффекты:</em> резко сужает сосуды и повышает АД (альфа1), усиливает и учащает работу сердца (бета1), расширяет бронхи (бета2), повышает уровень глюкозы в крови (расщепление гликогена в печени — бета2) и усиливает обмен веществ. Действует кратковременно (15–20 мин), разрушается в ЖКТ (вводят только парентерально или местно).</li>
+        <li><em>Показания:</em> анафилактический шок (препарат выбора!), остановка сердца (внутрисердечно или в/в), купирование острого приступа бронхиальной астмы, гипогликемическая кома, добавление к местным анестетикам.</li>
+      </ul>
+    </li>
+    <li><strong>Норэпинефрин (Норадреналина гидротартрат — Norepinephrinum):</strong> действует преимущественно на альфа1, альфа2- и слабо на бета1-рецепторы (почти не влияет на бета2 — бронхи не расширяет). Вызывает мощное сужение сосудов и подъем АД. Вводят только внутривенно капельно при острой артериальной гипотензии и коллапсе (попадание под кожу вызывает некроз тканей!).</li>
+  </ul>
+
+  <h3>2.4. Симпатомиметики (непрямого действия)</h3>
+  <ul>
+    <li><strong>Эфедрина гидрохлорид (Ephedrini hydrochloridum):</strong> не действует на рецепторы напрямую, а стимулирует выделение собственного норадреналина из нервных окончаний. Эффекты сходны с адреналином (повышает АД, стимулирует сердце, расширяет бронхи, сужает сосуды слизистой носа), но слабее и гораздо продолжительнее; кроме того, возбуждает ЦНС (вызывает бессонницу).</li>
+    <li><strong>Применение:</strong> артериальная гипотензия, бронхиальная астма (профилактика), ринит. При повторном применении быстро развивается тахифилаксия; подлежит строгому учету.</li>
+  </ul>
+
+  <h2>РАЗДЕЛ 3. АДРЕНОБЛОКАТОРЫ И СИМПАТОЛИТИКИ</h2>
+
+  <h3>3.1. альфа-адреноблокаторы</h3>
+  <ul>
+    <li><strong>Фентоламин (Phentolaminum), Празозин (Prazosinum), Доксазозин.</strong></li>
+    <li><strong>Эффекты и применение:</strong> блокируют альфа-рецепторы сосудов → расширяют периферические сосуды, улучшают кровоснабжение тканей и снижают артериальное давление. Применяются при нарушениях периферического кровообращения (эндартериит, болезнь Рейно), гипертонической болезни, аденоме предстательной железы (тамсулозин).</li>
+  </ul>
+
+  <h3>3.2. бета-адреноблокаторы</h3>
+  <ul>
+    <li><strong>Неселективные (бета1, бета2):</strong> Пропранолол (Анаприлин — Propranololum).</li>
+    <li><strong>Кардиоселективные (бета1):</strong> Атенолол (Atenololum), Метопролол, Бисопролол.</li>
+    <li><strong>Эффекты:</strong> блокируют бета1-рецепторы сердца → уменьшают силу и частоту сердечных сокращений (брадикардия), снижают потребность миокарда в кислороде, снижают артериальное давление и подавляют секрецию ренина.</li>
+    <li><strong>Показания:</strong> тахиаритмии, стенокардия (ИБС), гипертоническая болезнь.</li>
+    <li><strong>Важное противопоказание:</strong> неселективный анаприлин блокирует и бета2-рецепторы бронхов, вызывая бронхоспазм, поэтому он строго противопоказан при бронхиальной астме! (При астме допустимы только селективные бета1-блокаторы с осторожностью).</li>
+  </ul>
+
+  <h3>3.3. Симпатолитики</h3>
+  <ul>
+    <li><strong>Резерпин (Reserpinum):</strong> нарушает депонирование норадреналина в везикулах нервных окончаний, истощая его запасы. Вызывает стойкое снижение артериального давления и оказывает седативное (успокаивающее) действие на ЦНС.</li>
+    <li><strong>Применение и противопоказания:</strong> применяется при гипертонической болезни. Противопоказания: артериальная гипотензия, депрессия (может усугублять ее), язвенная болезнь желудка (усиливает секрецию соляной кислоты и моторику ЖКТ).</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- ИНТЕРАКТИВ: КАЛЬКУЛЯТОР ДОЗ -->
+<!-- ============================================================ -->
+<section id="calc" class="interactive">
+  <h3>🧮 Калькулятор дозы вещества в растворе</h3>
+  <p style="text-align:center;">Рассчитай, сколько граммов действующего вещества содержится в растворе</p>
+  <div class="form-grid">
+    <div class="form-group"><label>Концентрация (%)</label><input type="number" step="0.01" id="c-percent" placeholder="Например: 0.1"></div>
+    <div class="form-group"><label>Объём (мл)</label><input type="number" step="0.1" id="c-volume" placeholder="Например: 10"></div>
+  </div>
+  <div style="text-align:center;">
+    <button onclick="calcDose()">Рассчитать</button>
+    <button class="secondary" onclick="resetCalc()">Сброс</button>
+  </div>
+  <div class="calc-result" id="c-result"></div>
+  <div class="note" style="margin-top:1.5rem;background:rgba(251,247,236,.1);color:var(--cream);border-color:var(--gold);">
+    <strong style="color:var(--gold);">Формула:</strong> в 100 мл X% раствора содержится X г вещества → масса = (X × V) / 100
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ИНТЕРАКТИВ: ТЕСТ -->
+<!-- ============================================================ -->
+<section id="quiz" class="interactive">
+  <h3>🎯 Мини-тест по фармакологии</h3>
+  <p style="text-align:center;">Проверь себя! Нажимай на правильный вариант</p>
+  <div id="quiz-box"></div>
+  <div style="text-align:center;margin-top:1rem;">
+    <strong style="color:var(--gold);font-size:1.2rem;">Правильных: <span id="score">0</span> / <span id="total">0</span></strong>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="ornament">❦</div>
+  <p><strong>Интерактивный конспект по фармакологии</strong></p>
+  <p style="opacity:.7;font-size:.9rem;">Занятия № 1–7 · Введение, общая фармакология, периферическая нервная система</p>
+</footer>
+
+<script>
+/* ============ РЕЦЕПТ ============ */
+function genRecipe(){
+  const lpu=document.getElementById('r-lpu').value||'ГБУЗ «Городская клиническая больница №1»';
+  const date=document.getElementById('r-date').value||new Date().toLocaleDateString('ru-RU');
+  const pat=document.getElementById('r-patient').value||'_________________________________';
+  const age=document.getElementById('r-age').value||'___ лет';
+  const doc=document.getElementById('r-doctor').value||'_________________________________';
+  const sub=document.getElementById('r-substance').value||'Acidi acetylsalicylici';
+  const dose=document.getElementById('r-dose').value||'0,5';
+  const qty=document.getElementById('r-qty').value||'20';
+  const form=document.getElementById('r-form').value;
+  const sign=document.getElementById('r-sign').value||'По назначению врача';
+
+  let subscript='';
+  if(form==='in pulveribus') subscript=`Misce, fiat pulvis.\nDa tales doses numero ${qty} in charta alba`;
+  else if(form==='unguentum') subscript=`Unguento, fiat pasta.\nDentur tales dosis numero ${qty}`;
+  else if(form==='in ampullis') subscript=`Dentur tales doses numero ${qty} in ampullis\nSterilisetur!`;
+  else subscript=`Dentur tales doses numero ${qty} ${form}`;
+
+  const out=document.getElementById('recipe-output');
+  out.textContent =
+`${lpu}
+Адрес: ____________________________
+Дата: ${date}
+Пациент: ${pat}, ${age}
+
+Rp.: ${sub} ${dose}
+${subscript}
+S.: ${sign}
+
+Врач: ${doc}  ___________/${doc.split(' ')[0]}/
+МП`;
+  out.classList.add('show');
+  out.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function clearRecipe(){
+  ['r-lpu','r-date','r-patient','r-age','r-doctor','r-substance','r-dose','r-qty','r-sign'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('recipe-output').classList.remove('show');
+}
+
+/* ============ ФАРМАКОКИНЕТИКА ============ */
+const paths={
+  peroral:{t:'👄 Пероральный путь (per os)',d:'Самый частый, естественный и безопасный путь. Используемые ЛФ: твердые (таблетки, драже, капсулы, порошки, гранулы) и жидкие (растворы, капли, микстуры, настойки, настои, отвары, суспензии, эмульсии). Эффект развивается медленно (через 30–60 минут). Всасывание идет в тонком кишечнике, откуда через воротную вену ЛВ попадает в печень, где часть вещества разрушается (эффект первого прохождения). Не подходит при рвоте, бессознательном состоянии и поражениях ЖКТ.'},
+  sublingual:{t:'👅 Сублингвальный и трансбуккальный путь',d:'Сублингвально — под язык (sub linguam), трансбуккально — за щеку. Используемые ЛФ: твердые (таблетки для рассасывания, капсулы) и жидкие (капли, спреи — например, раствор нитроглицерина). Слизистая оболочка рта богато снабжена сосудами. ЛВ всасывается сразу в системный кровоток, минуя печень и агрессивную среду желудка. Эффект наступает очень быстро (через 1–3 минуты), как при внутривенном введении.'},
+  rectal:{t:'💊 Ректальный путь (per rectum)',d:'Через прямую кишку. Используемые ЛФ: мягкие (ректальные суппозитории) и жидкие (лекарственные клизмы объемом 50–100 мл). Около 50% дозы всасывается по нижним геморроидальным венам, минуя печень. Применяется при рвоте, нарушении глотания, в педиатрии. Действие наступает через 10–15 минут.'},
+  subcut:{t:'📍 Подкожный путь (п/к)',d:'Инъекционный путь с нарушением целостности кожных покровов. Используемые ЛФ: стерильные водные растворы. Всасывание через 10–15 мин. Вводят только водные растворы (масляные и гипертонические вызывают некроз). Типичные места: наружная поверхность плеча, переднебоковая поверхность бедра, подлопаточная область, передняя брюшная стенка.'},
+  intramus:{t:'💪 Внутримышечный путь (в/м)',d:'Инъекционный путь. Эффект через 10–15 мин. Можно вводить водные, масляные растворы и суспензии (создание «депо» препарата). Типичные места: верхний наружный квадрант ягодицы, средняя треть бедра, дельтовидная мышца.'},
+  intraven:{t:'🩸 Внутривенный путь (в/в)',d:'Эффект наступает мгновенно (1–3 мин), биодоступность 100%. Категорически запрещено вводить масляные растворы и суспензии (риск жировой или механической эмболии сосудов!). Применяется в неотложной терапии, при бессознательном состоянии, когда необходим быстрый эффект.'},
+  inhal:{t:'🌬️ Ингаляционный путь',d:'Вдыхание. Используемые ЛФ: газообразные вещества, летучие жидкости (средства для наркоза), аэрозоли (растворы, суспензии), мелкодисперсные твердые порошки (ингаляторы-спинхалеры). Огромная площадь всасывания легочных альвеол обеспечивает быстрое наступление как местного (бронхолитики), так и резорбтивного эффекта.'},
+  local:{t:'🧴 Наружный и местный пути',d:'Нанесение на кожу и слизистые (глазные, ушные, назальные жидкие капли, мягкие мази, пасты, линименты, твердые присыпки). Действие развивается непосредственно в месте нанесения препарата.'}
+};
+document.querySelectorAll('.diagram-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const p=paths[card.dataset.path];
+    const box=document.getElementById('path-detail');
+    box.innerHTML=`<h4>${p.t}</h4><p>${p.d}</p>`;
+    box.classList.add('show');
+  });
+});
+
+/* ============ КАЛЬКУЛЯТОР ============ */
+function calcDose(){
+  const p=parseFloat(document.getElementById('c-percent').value);
+  const v=parseFloat(document.getElementById('c-volume').value);
+  const res=document.getElementById('c-result');
+  if(isNaN(p)||isNaN(v)){res.innerHTML='⚠ Введи оба значения';res.classList.add('show');return;}
+  const g=(p*v)/100;
+  const mg=g*1000;
+  res.innerHTML=`В <strong>${v} мл</strong> <strong>${p}%</strong> раствора содержится:<br><strong>${g.toFixed(4)} г</strong> (${mg.toFixed(2)} мг) действующего вещества`;
+  res.classList.add('show');
+}
+function resetCalc(){
+  document.getElementById('c-percent').value='';
+  document.getElementById('c-volume').value='';
+  document.getElementById('c-result').classList.remove('show');
+}
+
+/* ============ АККОРДЕОН ============ */
+document.querySelectorAll('.acc-head').forEach(h=>{
+  h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+});
+
+/* ============ ТЕСТ ============ */
+const quiz=[
+  {q:'Что означает «Rp.:» в рецепте?',a:['Recipe — Возьми','Receptum — Рецепт','Recens — Свежий','Repete — Повторить'],c:0},
+  {q:'Какой путь введения даёт эффект через 1–3 минуты?',a:['Пероральный','Сублингвальный','Ректальный','Кожный'],c:1},
+  {q:'Чем пасты отличаются от мазей?',a:['Меньше порошков','Больше порошков (25–65%)','Жидкая консистенция','Только для инъекций'],c:1},
+  {q:'Что блокируют местные анестетики?',a:['Калиевые каналы','Кальциевые каналы','Натриевые каналы','Хлорные каналы'],c:2},
+  {q:'Медиатор холинергических синапсов:',a:['Норадреналин','Ацетилхолин','Серотонин','Дофамин'],c:1},
+  {q:'Атропин вызывает:',a:['Миоз','Мидриаз','Брадикардию','Спазм бронхов'],c:1},
+  {q:'Препарат выбора при анафилактическом шоке:',a:['Норадреналин','Эфедрин','Адреналин','Мезатон'],c:2},
+  {q:'Анаприлин противопоказан при:',a:['Гипертонии','Стенокардии','Бронхиальной астме','Тахикардии'],c:2},
+  {q:'В 100 мл 1% раствора содержится вещества:',a:['0,1 г','1 г','10 г','100 г'],c:1},
+  {q:'Сколько мл в чайной ложке?',a:['3 мл','5 мл','10 мл','15 мл'],c:1}
+];
+let score=0;
+const qb=document.getElementById('quiz-box');
+qb.innerHTML=quiz.map((item,i)=>`
+  <div class="quiz-q">
+    <p>${i+1}. ${item.q}</p>
+    ${item.a.map((opt,j)=>`<button class="quiz-opt" onclick="checkAns(${i},${j},this)">${opt}</button>`).join('')}
+  </div>
+`).join('');
+document.getElementById('total').textContent=quiz.length;
+function checkAns(qi,ai,btn){
+  const correct=quiz[qi].c;
+  const opts=btn.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.disabled=true);
+  if(ai===correct){btn.classList.add('correct');score++;document.getElementById('score').textContent=score;}
+  else{btn.classList.add('wrong');opts[correct].classList.add('correct');}
+}
+</script>
+</body>
+</html>
